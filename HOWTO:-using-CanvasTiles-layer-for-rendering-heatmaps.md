@@ -1,16 +1,16 @@
 # Layers
-![image](https://user-images.githubusercontent.com/5452251/168473486-7eb5f485-c655-4580-91df-0639ea40ce9c.png)
+![image](https://user-images.githubusercontent.com/5452251/168899472-574befbc-a986-4b9f-9786-02a1d44c2c87.png)
 
 
 # Tiles
-![image](https://user-images.githubusercontent.com/5452251/168473498-b55c2de8-9d16-4a14-a085-6aa847972608.png)
+![image](https://user-images.githubusercontent.com/5452251/168899616-79c3fddd-0405-43c7-a05b-d2ac4a177892.png)
 
 
 # Material Flowchart
-![image](https://user-images.githubusercontent.com/5452251/168473510-ffbb6d61-6fc4-49b3-8303-2748dfd0121d.png)
+![image](https://user-images.githubusercontent.com/5452251/168899680-878f46ab-d9a9-433b-bed2-a7b685cc5a9a.png)
 
 
 # CanvasTiles
-![image](https://user-images.githubusercontent.com/5452251/168473529-5a6beb3d-eda9-430f-9f8f-c174c5019e46.png)
+![image](https://user-images.githubusercontent.com/5452251/168899733-831ef823-5e3b-45cc-96e3-0e626e034a4e.png)
 
 Example: http://openglobus.org/examples/canvasTiles/canvasTiles.html
