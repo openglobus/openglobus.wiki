@@ -69,3 +69,5 @@ todo
 ![image](https://user-images.githubusercontent.com/5452251/168899733-831ef823-5e3b-45cc-96e3-0e626e034a4e.png)
 
 Example: http://openglobus.org/examples/canvasTiles/canvasTiles.html
+
+https://www.msn.com/en-us/weather/maps/temperature/in-New-York,NY?loc=eyJsIjoiTmV3IFlvcmsiLCJyIjoiTlkiLCJjIjoiVW5pdGVkIFN0YXRlcyIsImkiOiJVUyIsImciOiJlbi11cyIsIngiOiItNzQuMDA3MiIsInkiOiI0MC43MTMifQ%3D%3D&weadegreetype=C&alertid=3261651218240&zoom=3&3d=1
