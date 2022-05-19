@@ -33,7 +33,31 @@ WMS слой также отображается тайлами, за исклю
 
 # Material pipeline
 
-todo
+На этой картинке, изображен процесс рендеринга тайлов
+
+### Planet.collectRenderNodes
+//...
+
+### Planet.renderScreenNodesPASS
+//...
+
+### Segment.screenRendering
+//...
+
+### Slice.append
+//...
+
+### Layer.applyMaterial
+//...
+
+### Layer.loadMaterial
+//...
+
+### <draw tile>
+//...
+
+### Material.applyImage
+//...
 
 ![image](https://user-images.githubusercontent.com/5452251/168899680-878f46ab-d9a9-433b-bed2-a7b685cc5a9a.png)
 
