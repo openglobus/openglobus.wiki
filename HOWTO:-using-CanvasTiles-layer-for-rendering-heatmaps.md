@@ -64,7 +64,7 @@ WMS слой также отображается тайлами, за исклю
 
 # Tile drawing
 
-todo
+The last picture shows how to handle an image drawing, and to apply the image to the material. In the CanvasLayer instance constructor we set drawTile callback, where inside the function we are going to draw a tile texture. First, we create canvas for the texture, second we check the tile segment area where `isPole `- means that current tile from pole area, and we need it to be false. Then we draw the canvas and finally make `applyCanvas` in the end. In the right picture you can see a tile we want to draw small red point in the center of the area. Tile segment has bounds(in openglobus it names as extent), central area extent coordinates as we know from above in Web Mercator coordinates, so if we place red point right in the center of the tile, obviously that the geographic coordinates of the point will be the same center point inside the extent.
 
 ![image](https://user-images.githubusercontent.com/5452251/168899733-831ef823-5e3b-45cc-96e3-0e626e034a4e.png)
 
