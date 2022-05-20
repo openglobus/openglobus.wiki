@@ -70,4 +70,5 @@ The last picture shows how to handle an image drawing, and to apply the image to
 
 Example: http://openglobus.org/examples/canvasTiles/canvasTiles.html
 
+
 https://www.msn.com/en-us/weather/maps/temperature/in-New-York,NY?loc=eyJsIjoiTmV3IFlvcmsiLCJyIjoiTlkiLCJjIjoiVW5pdGVkIFN0YXRlcyIsImkiOiJVUyIsImciOiJlbi11cyIsIngiOiItNzQuMDA3MiIsInkiOiI0MC43MTMifQ%3D%3D&weadegreetype=C&alertid=3261651218240&zoom=3&3d=1
