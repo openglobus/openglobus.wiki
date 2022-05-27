@@ -10,7 +10,8 @@ The most common layer type is `XYZ`. It used in satellite imagery and openstreet
 ...
 
 ### WMS
-WMS слой также отображается тайлами, за исключением того, что для кадого тайла задается bounds согласно REST спецификации WMS. Параметром конструктора этого слоя является адрес сервера - источника данных wms и название слоя.
+
+WMS layer loads tiles the same way, instead of indexes in uses segment bounds(extent). Main parameters for the layer are wms server url and layer name.
 
 ### Vector
 Векторный слой не имеет внешнего адреса источника. Векторный слой предназначен для отоборажения на карте геодезических полигонов, линий, точек заданных в формате geoJson, меток - `labels`, маркеров - `billboards`, а так-же трехмерных объектов таких как `Polyline`, `Strip`, `Ray`, инстанцированных 3д обектов `GeoObject`.
