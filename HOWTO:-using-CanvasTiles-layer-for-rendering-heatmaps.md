@@ -1,8 +1,6 @@
 # Layer abstraction
 
-Слой - это базовая структура для визуализации геопространственных и пространственных данных на карте. Слои различаются по типу истоников данных для визуализации. Слои в опенглобусе бывают двух типов, базовый и оверлей. На карте может отображаться только один базовый слой, оверлеев может отображаться несколько одновременно. Порядок отображения слоев сортируется установкой параметра `zIndex`.
-
-Layer is the base entity for visualizing geospatial and spatial data on a map. There are several types of layers, depending on the data the layer can render, for instance imagery data, vector data, 3d objects etc. 
+Layer is the base entity for visualizing geospatial and spatial data on a map. There are several types of layers, depending on the data the layer can render, for instance imagery data, vector data, 3d objects etc. Also, a layer could be base or overlay. There can be only one base layer on the map, and multiple overlays can be displayed at the same time. The layers are drawn in order corresponding to their `zIndex` value.
 ...
 
 ### XYZ
