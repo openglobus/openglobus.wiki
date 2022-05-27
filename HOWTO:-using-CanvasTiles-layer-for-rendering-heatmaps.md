@@ -4,9 +4,9 @@ Layer is the base entity for visualizing geospatial and spatial data on a map. T
 ...
 
 ### XYZ
-Самый распространенный тип `XYZ`, для отображения спутниковых снимков, карт openstreetmap и т.д. Источником данных для этого типа слоя является набор растровых тайлов. Основной параметр `url `адрес, в виде шаблона `{x},{y},{z}`, где x, y, z - индексы каждого тайла слоя, сегмент которого отображается на карте в данный момент. Например, на карте отображаются тайлы 5 уровня(z - zoom), для `x:{0,1} и y:{3,4}`, соответственно будут загружены тыйлы `xyz:{[0,3,5],[0,4,5],[1,3,5],[1,4,5]}`, индексы будут подставлены в шаблон `url `вместо `{x}, {y}, {z}`. 
 
-The most common layer type is `XYZ`
+The most common layer type is `XYZ`. It used in satellite imagery and openstreetmap sources etc. The source is a set of raster tiles. Main parameter is `url` addres, has a template `{x},{y},{z}`, where x, y, z - are tile indexes. Tiles are displayed on the globe as a set of visible segments, each segment has its own tile index. For instance, there are tiles for 5 zoom index (z - zoom), for `x:{0,1}` and `y:{3,4}` coordinates, so there will be loaded tiles `xyz:{[0,3,5],[0,4,5],[1,3,5],[1,4,5]}`, and template values will be replaced in the `url'  for each `{x}, {y}, {z}`.
+
 ...
 
 ### WMS
