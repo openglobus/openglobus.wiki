@@ -14,7 +14,8 @@ The most common layer type is `XYZ`. It used in satellite imagery and openstreet
 WMS layer loads tiles the same way, instead of indexes in uses segment bounds(extent). Main parameters for the layer are wms server url and layer name.
 
 ### Vector
-Векторный слой не имеет внешнего адреса источника. Векторный слой предназначен для отоборажения на карте геодезических полигонов, линий, точек заданных в формате geoJson, меток - `labels`, маркеров - `billboards`, а так-же трехмерных объектов таких как `Polyline`, `Strip`, `Ray`, инстанцированных 3д обектов `GeoObject`.
+
+Vector layer does not have an external source address. The vector layer is designed to display on the map geodetic polygons, lines, points specified in the geoJson format, labels - `labels`, markers - `billboards`, as well as three-dimensional objects such as `Polyline`, `Strip`, `Ray`, instantiated 3d objects `GeoObject`.
 
 ### KML
 Слой на данный момент позволяет интерпретировать базовые возможности KML формата для визуализации в виде векторного слоя.
