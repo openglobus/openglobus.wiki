@@ -1,13 +1,11 @@
 # Layer abstraction
 
 Layer is the base entity for visualizing geospatial and spatial data on a map. There are several types of layers, depending on the data the layer can render, for instance imagery data, vector data, 3d objects etc. Also, a layer could be base or overlay. There can be only one base layer on the map, and multiple overlays can be displayed at the same time. The layers are drawn in order corresponding to their `zIndex` value.
-...
 
 ### XYZ
 
 The most common layer type is `XYZ`. It used in satellite imagery and openstreetmap sources etc. The source is a set of raster tiles. Main parameter is `url` addres, has a template `{x},{y},{z}`, where x, y, z - are tile indexes. Tiles are displayed on the globe as a set of visible segments, each segment has its own tile index. For instance, there are tiles for 5 zoom index (z - zoom), for `x:{0,1}` and `y:{3,4}` coordinates, so there will be loaded tiles `xyz:{[0,3,5],[0,4,5],[1,3,5],[1,4,5]}`, and template values will be replaced in the `url'  for each `{x}, {y}, {z}`.
 
-...
 
 ### WMS
 
