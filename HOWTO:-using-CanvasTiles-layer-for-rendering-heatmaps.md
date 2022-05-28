@@ -40,7 +40,7 @@ Central area segments have EPSG:3857(Web Mercator) projection, segments at the p
 
 # Material pipeline
 
-На этой картинке, изображен процесс рендеринга тайлов
+This picture shows the tile rendering process:
 
 ### Planet.collectRenderNodes
 На этапе выполнения этой функции происходит выборка узлов(Nodes) квадродерева, для отрисовки. В выборку попадают только те узлы дерева, сегменты которого попадают в видимость камеры обзора.
