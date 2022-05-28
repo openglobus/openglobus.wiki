@@ -20,12 +20,12 @@ Vector layer does not have an external source address. The vector layer is desig
 KML layer provides displaying geodetic objects on the map.
 
 ### CanvasTiles
-The same way as `XYZ` do, `CanvasTiles` renders с такими-же тайлами, только в этом случае, источником является функция, которая позволяет изобразить собственную картинку (например нарисованное при помощи HTML5 canvas) в тайле, который в данный момент находится на экране. Параметром этого слоя задающим эту функцию является `drawTile`, где `material `- текущий тайл, который изображен на экране, который несет в себе такие полезные свойства, географические границы тайла(`segment`), индексы `x,y,z`. `applyCallback `- функция, входным параметром которой является изображение, которое будет изображено в этом тайле.
 
 The same way as `XYZ` do, `CanvasTiles` works with tiles, the difference is only the tile source is a function, where the tile image is rendered. The main parameter of the layer is `drawTile` function, there are two input parameters: `material` - current tile for drawing on the map, there are a lot of data inside such as, tile index, bounds, elevation data, current neighbor tiles etc., and `applyCallback` - function, where input parameter is an image, which  is going to be rendered in the tile.
 
 ### GeoImage, Geotexture2d, GeoVideo
-Слои которые позволяют изображать на карте статическое изображение, видео и фреймбуффер webgl. Про них будет рассказано отдельно.
+
+Layers that allow to display a static image, video and webgl framebuffer on the map.
 
 ![image](https://user-images.githubusercontent.com/5452251/168899472-574befbc-a986-4b9f-9786-02a1d44c2c87.png)
 
