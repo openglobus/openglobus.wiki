@@ -43,13 +43,16 @@ Central area segments have EPSG:3857(Web Mercator) projection, segments at the p
 This picture shows the tile rendering process:
 
 ### Planet.collectRenderNodes
-На этапе выполнения этой функции происходит выборка узлов(Nodes) квадродерева, для отрисовки. В выборку попадают только те узлы дерева, сегменты которого попадают в видимость камеры обзора.
+
+This function makes visible Nodes(quadtree) selection for rendering. Only segments in camera view are selected.
 
 ### Planet.renderScreenNodesPASS
-После того как была сделана выборка сегментов для отрисовки, в цикле происходит рендеринг выбранных сегментов. Вызывается `Segment.screenRendering`.
+
+After nodes selection is done, there is a loop for rendering each visible segment. Calling `Segment.screenRendering`.
 
 ### Segment.screenRendering
-Здесь происходит инициализация буфферов текущего сегмента для отрисовки webgl(если они еще не была сделана), запрос на загрузку рельефа, формирование Slices для загрузки материалов(текстур для тайлов).
+
+This step initializes the webgl buffers(if they haven't already been done), queries for loading terrain data, creates slices of materials for loading tiles.
 
 ### Slice.append
 Промежуточная стадия привязки сегмента со слоем для дальнейшей обработки материала т.к. загрузка, отрисовка и т.д.
