@@ -32,9 +32,7 @@ Layers that allow to display a static image, video and webgl framebuffer on the 
 
 # Tile structure
 
-Карта глобуса(Земля) состоит из трех областей, самая большая центральная, и две поменьше на полюсах. Каждая область представяет из себя квадродерево, узлы(и листья) хранят тип географической проекции тайла (`proj`), растровое изображение, координаты вершин для отображения в трехмерном пространстве, географические границы (`extent`), координаты тайла (`tileX`, `tileY`, `tileZoom`) и т.д. Узел квалродерева описывает класс `Node`, который в свою очередь инкапсулирует данные тайла которые описаны в классе `Segment`. Сегмент в свою очередь хранит объекты типа `Slice `, в котором хранятся растровые данные тайла - класс `Material`. 
-
-The globe consist of three areas.  The largest central, and two smaller ones at the poles. Each area is a quad tree, the tree nodes stores geodetic projection of tile of the area, raster tile image, cartesian coordinates of the segment mesh displaying in 3d space, geodetic bounds (`extent`), tile index (`tileX`, `tileY`, `tileZoom`) etc. 
+The globe consist of three areas.  The largest central, and two smaller ones at the poles. Each area is a quad tree, the tree nodes stores geodetic projection of tile of the area, raster tile image, cartesian coordinates of the segment mesh displaying in 3d space, geodetic bounds (`extent`), tile index (`tileX`, `tileY`, `tileZoom`) etc. `Node` class describes quad dree node. `Node` includes tile data which are defined in `Segment` class instance. Segment stores `Slice` object, which includes imagery data in `Material` instance.
 
 Сегменты центральной части имеют проекцию EPSG:3857(Web Mercator), сегменты на полюсах имеют проекцию EPSG:4326. На кртинке изображена индексация сетки тайлов, для уровня zoom равного двум, т.е. глубина `tileZoom` хранения этого квадродерева равна двум, соответственно размер сетки по горизонтали и вертикали равны `2^tileZoom = 4`. Координата тайла `x,y` соответствует индексу ячейки сетки в которой он хранится, глубина z в данном случае равна двум.
 
