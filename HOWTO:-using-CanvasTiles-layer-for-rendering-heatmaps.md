@@ -17,11 +17,11 @@ Vector layer does not have an external source address. The vector layer is desig
 
 ### KML
 
-KML layer provides displaying geodetic objects on the map.
+KML layer displays geodetic objects on the map.
 
 ### CanvasTiles
 
-The same way as `XYZ` do, `CanvasTiles` works with tiles, the difference is only the tile source is a function, where the tile image is rendered. The main parameter of the layer is `drawTile` function, there are two input parameters: `material` - current tile for drawing on the map, there are a lot of data inside such as, tile index, bounds, elevation data, current neighbor tiles etc., and `applyCallback` - function, where input parameter is an image, which  is going to be rendered in the tile.
+`CanvasTiles` works with tiles, the same way as `XYZ` do. The only difference is only the tile source is a function, whereas the tile image is rendered. The main parameter of the layer is `drawTile` function with two input parameters: `material` - current tile for drawing on the map, there are a lot of data inside such as, tile index, bounds, elevation data, current neighbor tiles etc., and `applyCallback` - function, where input parameter is an image, which  is going to be rendered in the tile.
 
 ### GeoImage, Geotexture2d, GeoVideo
 
@@ -32,7 +32,7 @@ Layers that allow to display a static image, video and webgl framebuffer on the 
 
 # Tile structure
 
-The globe consist of three areas.  The largest central, and two smaller ones at the poles. Each area is a quad tree, the tree nodes stores geodetic projection of tile of the area, raster tile image, cartesian coordinates of the segment mesh displaying in 3d space, geodetic bounds (`extent`), tile index (`tileX`, `tileY`, `tileZoom`) etc. `Node` class describes quad dree node. `Node` includes tile data which are defined in `Segment` class instance. Segment stores `Slice` object, which includes imagery data in `Material` instance.
+The globe consist of three areas.  The largest is central area, and two smaller ones at the poles. Each area is a quad tree, the tree nodes stores geodetic projection of tile of the area, raster tile image, cartesian coordinates of the segment mesh displaying in 3d space, geodetic bounds (`extent`), tile index (`tileX`, `tileY`, `tileZoom`) etc. `Node` class describes quad dree node. `Node` includes tile data which are defined in `Segment` class instance. Segment stores `Slice` object, which includes imagery data in `Material` instance.
 Central area segments have EPSG:3857(Web Mercator) projection, segments at the poles have EPSG:4326 projection. The picture shows the indexing of the grid of tiles, for a zoom level of two, `tileZoom = 2`, so grid size is `2^tileZoom = 4`. The `x,y` tile coordinate corresponds to the index of the grid cell in which it is stored, the zoom in this case is equal two.
 
 ![image](https://user-images.githubusercontent.com/5452251/168899616-79c3fddd-0405-43c7-a05b-d2ac4a177892.png)
