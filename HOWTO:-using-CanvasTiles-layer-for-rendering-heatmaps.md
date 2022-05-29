@@ -60,7 +60,7 @@ An intermediate step where segment binds with a layer for further processing suc
 
 ### Layer.applyMaterial
 
-Important step where tile is initilizing for further processing. Loading material, or if the material is not loaded, then Layer.loadMaterial is called, and the ready material of the parent node is temporarily applied in its place.
+Important step where tile is initilizing for further processing. Loads material and calls for Layer.loadMaterial if the material is not loaded, and temporarily applies the ready material of the parent node in its place.
 
 ### Layer.loadMaterial
 
