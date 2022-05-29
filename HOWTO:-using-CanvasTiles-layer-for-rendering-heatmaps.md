@@ -48,20 +48,23 @@ This function makes visible Nodes(quadtree) selection for rendering. Only segmen
 
 ### Planet.renderScreenNodesPASS
 
-After nodes selection is done, there is a loop for rendering each visible segment. Calling `Segment.screenRendering`.
+After nodes selection is done, there is a loop for rendering each visible collected segment. Calling `Segment.screenRendering`.
 
 ### Segment.screenRendering
 
 This step initializes the webgl buffers(if they haven't already been done), queries for loading terrain data, creates slices of materials for loading tiles.
 
 ### Slice.append
-Промежуточная стадия привязки сегмента со слоем для дальнейшей обработки материала т.к. загрузка, отрисовка и т.д.
+
+An intermediate step where segment binds with a layer for further processing such as loading, rendering etc.
 
 ### Layer.applyMaterial
-Здесь происходит инициализация тайла для дальнейшей обработки, например если материал не загружен, то вызывается Layer.loadMaterial, а на его место временно применяется гоотовый материал родительского узла.
+
+Important step where tile is initilizing for further processing. Loading material, or if the material is not loaded, then Layer.loadMaterial is called, and the ready material of the parent node is temporarily applied in its place.
 
 ### Layer.loadMaterial
-Загрузка материала, растра, или вызов функции `drawTile` для слоев `CanvasTile`.
+
+Loading of material, image, or calling `drawTile` function for `CanvasTile` layer.
 
 ### draw tile
 Это абстрактный этап, на котором может быть выполнена любая обработка материала, например раскраска по заданной палитре готового изображения, или создание нового изображения по каким-то загрженным данным т.д.
