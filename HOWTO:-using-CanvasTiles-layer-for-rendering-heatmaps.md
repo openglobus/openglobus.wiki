@@ -83,6 +83,8 @@ The last picture shows how to handle an image drawing, and to apply the image to
 
 ![image](https://user-images.githubusercontent.com/5452251/168899733-831ef823-5e3b-45cc-96e3-0e626e034a4e.png)
 
+The the coordinates of the pixel inside 256x256 image size, is simple if you geodetic tile coordinates. You can get segment coordinates with `material.segment.getExtent()` function. For central area you will get Web Mercator bounds coordinates, now it easy to get the center point coordinate and find it image coordinates, doesn't it?:) The same way you could get bounds for pole areas, but pole area bounds are in degrees lon Lat coordunates. You could check if the material belongs to pole area with `material.segment.isPole` property.
+
 Example: http://openglobus.org/examples/canvasTiles/canvasTiles.html
 
 
