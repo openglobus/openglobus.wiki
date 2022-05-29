@@ -4,7 +4,7 @@ Layer is the base entity for visualizing geospatial and spatial data on a map. T
 
 ### XYZ
 
-The most common layer type is `XYZ`. It used in satellite imagery and openstreetmap sources etc. The source is a set of raster tiles. Main parameter is `url` addres, has a template `{x},{y},{z}`, where x, y, z - are tile indexes. Tiles are displayed on the globe as a set of visible segments, each segment has its own tile index. For instance, there are tiles for 5 zoom index (z - zoom), for `x:{0,1}` and `y:{3,4}` coordinates, so there will be loaded tiles `xyz:{[0,3,5],[0,4,5],[1,3,5],[1,4,5]}`, and template values will be replaced in the `url'  for each `{x}, {y}, {z}`.
+The most common layer type is `XYZ`. It is used in satellite imagery and openstreetmap sources etc. The source is a set of raster tiles. Main parameter is `url` address, has a template `{x},{y},{z}`, where x, y, z - are tile indexes. Tiles are displayed on the globe as a set of visible segments, each segment has its own tile index. For instance, there are tiles for 5 zoom index (z - zoom), for `x:{0,1}` and `y:{3,4}` coordinates, so there will be loaded tiles `xyz:{[0,3,5],[0,4,5],[1,3,5],[1,4,5]}`, and template values will be replaced in the `url'  for each `{x}, {y}, {z}`.
 
 
 ### WMS
