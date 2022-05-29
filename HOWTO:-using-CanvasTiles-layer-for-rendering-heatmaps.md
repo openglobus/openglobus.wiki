@@ -21,7 +21,7 @@ KML layer displays geodetic objects on the map.
 
 ### CanvasTiles
 
-`CanvasTiles` works with tiles, the same way as `XYZ` do. The only difference is only the tile source is a function, whereas the tile image is rendered. The main parameter of the layer is `drawTile` function with two input parameters: `material` - current tile for drawing on the map, there are a lot of data inside such as, tile index, bounds, elevation data, current neighbor tiles etc., and `applyCallback` - function, where input parameter is an image, which  is going to be rendered in the tile.
+`CanvasTiles` works with tiles, the same way as `XYZ` do. The only difference is only the tile source is a function, where the tile image is rendered. The main parameter of the layer is `drawTile` function with two input parameters: `material` - current tile for drawing on the map, there are a lot of data inside such as, tile index, bounds, elevation data, current neighbor tiles etc., and `applyCallback` - function, where input parameter is an image, which  is going to be rendered in the tile.
 
 ### GeoImage, Geotexture2d, GeoVideo
 
@@ -60,7 +60,7 @@ An intermediate step where segment binds with a layer for further processing suc
 
 ### Layer.applyMaterial
 
-Important step where tile is initilizing for further processing. Loads material or calls for Layer.loadMaterial if the material is not loaded, and temporarily applies the ready material of the parent node in its place.
+Important step where tile is initilizing for further processing. Loads material or calls for Layer.loadMaterial if the material is not loaded yet, and temporarily applies the ready material of the parent node in its place.
 
 ### Layer.loadMaterial
 
@@ -79,7 +79,7 @@ Creates texture for rendering with webgl. After this step, the texture will be d
 
 # Tile drawing
 
-The last picture shows how to handle an image drawing, and to apply the image to the material. In the CanvasLayer instance constructor we set drawTile callback, where inside the function we are going to draw a tile texture. First, we create canvas for the texture, second we check the tile segment area where `isPole `- means that current tile from pole area, and we need it to be false. Then we draw the canvas and finally make `applyCanvas` in the end. In the right picture you can see a tile we want to draw small red point in the center of the area. Tile segment has bounds(in openglobus it names as extent), central area extent coordinates as we know from above in Web Mercator coordinates, so if we place red point right in the center of the tile, obviously that the geographic coordinates of the point will be the same center point inside the extent.
+The last picture shows how to handle an image drawing, and to apply the image to the material. In the CanvasLayer instance constructor we set drawTile callback, whereas inside the function we are going to draw a tile texture. First, we create canvas for the texture, second we check the tile segment area where `isPole `- means that current tile from pole area, and we need it to be false. Then we draw the canvas and finally make `applyCanvas` in the end. In the right picture you can see a tile we want to draw small red point in the center of the area. Tile segment has bounds(in openglobus it names as extent), central area extent coordinates as we know from above in Web Mercator coordinates, so if we place red point right in the center of the tile, obviously that the geographic coordinates of the point will be the same center point inside the extent.
 
 ![image](https://user-images.githubusercontent.com/5452251/168899733-831ef823-5e3b-45cc-96e3-0e626e034a4e.png)
 
