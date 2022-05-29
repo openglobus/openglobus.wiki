@@ -67,10 +67,12 @@ Important step where tile is initilizing for further processing. Loading materia
 Loading of material, image, or calling `drawTile` function for `CanvasTile` layer.
 
 ### draw tile
-Это абстрактный этап, на котором может быть выполнена любая обработка материала, например раскраска по заданной палитре готового изображения, или создание нового изображения по каким-то загрженным данным т.д.
+
+In `CanvasTile` always calling `drawTile` function for creating custom image for a tile such as heatmap data, or drawing image with palette etc.
 
 ### Material.applyImage
-Создает текстуру в памяти для отрисовки в webgl. После этого шага, текстура будет отображаться на тайле.
+
+Creates texture for rendering with webgl. After this step, the texture will be displayed on the segment.
 
 ![image](https://user-images.githubusercontent.com/5452251/168899680-878f46ab-d9a9-433b-bed2-a7b685cc5a9a.png)
 
