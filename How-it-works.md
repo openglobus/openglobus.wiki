@@ -1,10 +1,28 @@
-TODO:
+## Introduction:
 
-1. what's the e2e flow and How 2d image is applied to 3d globe, at which step the transformer happens.
-2. How camera play a role in this process
-3. How lighting plays a role in this process
-4. Tree traversal logic? Terrain oriented render design & flow Etc.
-5. Suggestions to build delightful 3d visualization experience.
+Just imagine, you know nothing, and the only thing you have is a dream. The dream is to make something fun, beautiful, and real. Then, you realized that you have only math, a pen and paper, and a nice PC or laptop. I'd go there first:
+
+https://webglfundamentals.org/webgl/lessons/webgl-fundamentals.html\
+
+https://www.youtube.com/c/SketchpunkLabs/videos
+
+http://learnwebgl.brown37.net/
+
+etc. etc. etc.
+
+## Meanwhile:
+
+### 3D projection, Triangulation, and geodetic coordinates ECEF translation.
+...
+
+### Cameras
+...
+
+### Lighting and the Sun
+...
+
+### Openglobus QuadTree
+...
 
 * 3D, 
 * ECEF, 
