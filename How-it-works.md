@@ -1,4 +1,4 @@
-## Introduction:
+## Introduction
 
 Just imagine, you know nothing, and the only thing you have is a dream. The dream is to make something fun, beautiful, and real. Then, you realized that you have only math, a pen and paper, and a nice PC or laptop. I'd go there first:
 
@@ -10,9 +10,9 @@ http://learnwebgl.brown37.net/
 
 etc. etc. etc.
 
-## Meanwhile:
+## Meanwhile
 
-### 3D projection, Triangulation, and geodetic coordinates ECEF translation.
+### 3D projection, Triangulation, and geodetic coordinates ECEF translation
 ...
 
 ### Cameras
