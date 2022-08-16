@@ -12,7 +12,7 @@ http://learnwebgl.brown37.net/
 
 ### 3D projection, Triangulation, and geodetic coordinates ECEF translation
 
-Допустим, вы находитесь в координате XYZ равными (0,0,1) и смотрите в центр планеты, тогда трехмерная система координат (в которой расположены объекты сцены, в том числе глобус, вы, и прочие), выглядит так: ось Z - ось направлена на на вас, X - вправо и Y - вверх.
+Допустим, вы находитесь в координате XYZ равными (0,0,1) и смотрите в центр планеты, тогда трехмерная система координат (в которой расположены объекты сцены, в том числе глобус, вы, и прочие), выглядит так: ось Z - ось направлена на на вас, X - вправо и Y - вверх, так-же известная, как (правостороння система координат)[https://en.wikipedia.org/wiki/Right-hand_rule#:~:text=Coordinates%20are%20usually%20right%2Dhanded,the%20system%20is%20counter%2Dclockwise].
  
 Карта глобуса описывается в географических координатах, широта, долгота, и высота. Для перобразования географических координат в трехмерные используется формула преобразования [geodetic to ECEF coordinates](https://en.wikipedia.org/wiki/Geographic_coordinate_conversion), и в коде [ellipsoid.lonLatToCartesian](https://github.com/openglobus/openglobus/blob/f1753607dbae3eac0d41e2fa8f971c0fd69f0126/src/og/ellipsoid/Ellipsoid.js#L315).
 
