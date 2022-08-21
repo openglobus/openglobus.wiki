@@ -13,8 +13,9 @@ http://learnwebgl.brown37.net/
 ### 3D projection, Triangulation, and geodetic coordinates ECEF translation
 
 Let's say you are in the XYZ coordinate equal to (0,0,1), and looking at the center of a planet, then the three-dimensional coordinate system for you is determined by X, Y, and Z coordinates where the Z axis is the axis directed towards you, X-axis is to the right and Y-axis is up. This system is also known as the [right-handed coordinate system](https://en.wikipedia.org/wiki/Right-hand_rule#:~:text=Coordinates%20are%20usually%20right%2Dhanded,the%20system%20is%20counter%2Dclockwise).
- 
-Карта глобуса описывается в географических координатах, широта, долгота, и высота. Для перобразования географических координат в трехмерные используется формула преобразования [geodetic to ECEF coordinates](https://en.wikipedia.org/wiki/Geographic_coordinate_conversion), и в коде [ellipsoid.lonLatToCartesian](https://github.com/openglobus/openglobus/blob/f1753607dbae3eac0d41e2fa8f971c0fd69f0126/src/og/ellipsoid/Ellipsoid.js#L315).
+
+Actually, the globe - a map, is a plane on which the surface of the earth is projected, and works with geographic coordinates only. In other words, we see a plane map in 3D space, that looks like a sphere. Geographic coordinates are input data for the globe rendering pipeline.
+To transform geographic coordinates in three-dimensional, the transformation formula is used [geodetic to ECEF coordinates](https://en.wikipedia.org/wiki/Geographic_coordinate_conversion), and in the code: [ellipsoid.lonLatToCartesian](https://github.com/openglobus/openglobus/blob/f1753607dbae3eac0d41e2fa8f971c0fd69f0126/src/og/ellipsoid/Ellipsoid.js#L315).
 
 Глобус работает с плоскими прямоуголными картами, например картами заданными в [проекции меркатора](https://en.wikipedia.org/wiki/Mercator_projection), которая является базовой проекцией для глобуса, т.к. она широко используется во многих картографических сервисах (так-же глобус поддерживает карты в проециях WGS84). Плоская прямоугольная структура карт, легко можно представить в виде [квадро-дерева](https://en.wikipedia.org/wiki/Quadtree), именно поэтому вы можете наблюдать квадратики, в момент загрузки. Каждый из таких квадратиков - представляет из себя узел [квадро-дерева глобуса](https://github.com/openglobus/openglobus/blob/master/src/og/quadTree/Node.js).
 
