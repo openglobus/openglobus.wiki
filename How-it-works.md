@@ -25,6 +25,14 @@ The globe works with flat rectangular maps. A map is defined by its projection, 
 A quadtree is also convenient to use when filtering invisible nodes; displays only visible nodes. 
 Because we know the 3D coordinates of the node boundaries, which are represented by a bounding [sphere](https://github.com/openglobus/openglobus/blob/master/src/og/bv/Sphere.js) describing around the node, so we can determine whether the sphere (or node) falls into the scope of the observer's camera, the code is in the [Frustum](https://github.com/openglobus/openglobus/blob/a3f687a2077bec60b232307d3aa66fe768fdc05a/src/og/camera/Frustum.js#L266) module. [Frustum culling](https://en.wikipedia.org/wiki/Hidden_surface_determination#Viewing-frustum_culling) is the process of removing from the [rendering](https://en.wikipedia.org/wiki/Rendering_(computer_graphics)) process those objects that lie completely outside the viewing frustum. Rendering these objects would be a waste of resources since they are not directly visible.
 
+### WebGL Handler, Renderer, RenderNode and Planet scene
+
+WebGL **Handler **это удобная низкоуровневая обертка над webgl api. Возможно не самая удобная, но очень прямолинейная и конкретная. Handler отвечает за инициализизацию gl контекста, очистку и непрерывную отрисовку кадра, расчет времени на обработку кадра, активацию и деактивацию расщширений, шейдеров, создание текстур, буферов и т.д.
+
+Rednerer ...
+
+RenderNode and PLanet ...
+
 ...
 
 ### Cameras
