@@ -14,6 +14,9 @@ http://learnwebgl.brown37.net/
 
 Let's say you are in the XYZ coordinate equal to (0,0,1), and looking at the center of a planet, then the three-dimensional coordinate system for you is determined by X, Y, and Z coordinates where the Z axis is the axis directed towards you, X-axis is to the right and Y-axis is up. This system is also known as the [right-handed coordinate system](https://en.wikipedia.org/wiki/Right-hand_rule#:~:text=Coordinates%20are%20usually%20right%2Dhanded,the%20system%20is%20counter%2Dclockwise).
 
+![image](https://user-images.githubusercontent.com/5452251/188640703-b32f6a97-f1eb-4e79-b399-1354876be3b3.png)
+
+
 Actually, the globe - a map, is a plane on which the surface of the earth is projected, and works with geographic coordinates only. In other words, we see a plane map in 3D space, that looks like a sphere. Geographic coordinates are input data for the globe rendering pipeline.
 To transform geographic coordinates in three-dimensional, the transformation formula is used [geodetic to ECEF coordinates](https://en.wikipedia.org/wiki/Geographic_coordinate_conversion), and in the code: [ellipsoid.lonLatToCartesian](https://github.com/openglobus/openglobus/blob/f1753607dbae3eac0d41e2fa8f971c0fd69f0126/src/og/ellipsoid/Ellipsoid.js#L315).
 
