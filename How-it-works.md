@@ -48,13 +48,13 @@ Openglobus QuadTree ...
 ...
 
 
-* 3D, 
-* ECEF, 
-* WebMercator, 
+* ~~3D~~, 
+* ~~ECEF~~, 
+* ~~WebMercator~~, 
 * QuadTree, 
 * shaders, 
 * renderer,
-* handler, 
+* ~~handler~~, 
 * events,
 * controls, 
 * layers, 
