@@ -62,7 +62,7 @@ Openglobus QuadTree ...
 * ~~WebMercator~~, 
 * QuadTree, 
 * shaders, 
-* renderer,
+* ~~renderer~~,
 * ~~handler~~, 
 * events,
 * controls, 
