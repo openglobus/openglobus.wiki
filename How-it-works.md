@@ -31,7 +31,51 @@ Because we know the 3D coordinates of the node boundaries, which are represented
 
 WebGL **Handler** это простая низкоуровневая обертка над webgl api. Handler отвечает за инициализизацию gl контекста, очистку и непрерывную отрисовку кадра, расчет времени на обработку кадра, активацию и деактивацию webgl extensions, инициализацию шейдеров, создание текстур, буферов т.д. Handler является базовой структурой библиотеки для работы с webgl api.
 
-Модель картинка handler
+```
+webgl/Handler:
+    canvas: HTMLCanvas
+    gl: WebGLRenderingContext
+    programs: ProgramController[]
+    activeProgram: ProgramController
+    framebufferStack: Stack<Framebuffer>
+
+    static getContext(canvas: HTMLCanvas): WebGLRenderingContext
+    static getExtension(gl: WebGLRenderingContext, name: string): A WebGL extension object
+    ...
+
+    initialize()
+    ...
+
+    createEmptyTexture_n(width: number, height: number, internalFormat: number): WebGLTexture
+    createEmptyTexture_a(width: number, height: number, internalFormat: number): WebGLTexture
+    createEmptyTexture_mm(width: number, height: number, internalFormat: number): WebGLTexture
+    ...
+
+    createTexture_a_webgl1(image: Image | HTMCanvas, internalFormat: number): : WebGLTexture
+    createTexture_n_webgl1(image: Image | HTMCanvas, internalFormat: number): : WebGLTexture
+    createTexture_l_webgl1(image: Image | HTMCanvas, internalFormat: number): : WebGLTexture
+    ...
+
+    addProgram(program: ProgramController, notActivate: bool): ProgramController
+    removeProgram(name: string)
+
+    createStreamArrayBuffer(itemSize, numItems, usage, bites = 4) 
+    setStreamArrayBuffer(buffer, array, offset = 0)
+    createArrayBuffer(array, itemSize, numItems, usage)
+    createArrayBufferLength(size, usage)
+    createElementArrayBuffer(array, itemSize, numItems, usage)
+    ...
+
+    isWebGl2()
+
+    setSize(w, h)
+    set pixelRatio(pr)
+
+    start()
+    stop()
+    destroy()
+    setFrameCallback(callback: function)
+```
 
 **Renderer ** является движком, который отвечает за последовательность вызовов определенных функций, в результате выполнения которых происходит отображение на экране. Рендере использует Handler для выполенения низкоуровневых функций для отрисовки и анимации, так-же рендер следит за событиями мыши, клавиатуры и другими специфическими изменениями состояния движка и предоставляет удобный интрефейс для регистрации этих событий. В ренедерер инициализируются буфферы для постпроцессинга, камеры наблюдения, сцены и коллекции сущностей(см. далее). Рендерер включает в себя список контролов (плагинов) и сцен RenderNode.
 
@@ -51,14 +95,14 @@ Openglobus QuadTree ...
 В базовом варианте сцена Planet включает в себя три квадро дерева, два на полюсах, и одно "большое" квадродерево описывающее область проекции веб-меркатора. Корневой узел этого квадродерева охватывает всю область веб меркатора, границы которого заданы от **x=-20037508.34**, **y=-20037508.34** до **x=20037508.34**, **y=20037508.34** в координатах меркатора, так-же это является нулевым уровнем (tileZoom) квадро дерева. Координаты следующих уровней вычисляются деление по полам текущего уровня, кол-во узлов на которое делится текущий уровень равно четырем, всего узлов на уровне равно `2^tileZoom` , где `tileZoom`- порядковый номер уровня (или глубины) в квадродереве. Класс квадолжерева описан в модуле [Node](https://github.com/openglobus/openglobus/blob/master/src/og/quadTree/Node.js), каждый узел инкапсулирует графическое представление участка планеты, которое описано в модуле [Segment](https://github.com/openglobus/openglobus/blob/master/src/og/segment/Segment.js).
 
 ```
-Node:
+quadTree/Node:
     neighbors: Node[]
     nodes: Node[]
     segment: Segment
 ```
 
 ```
-Segment:
+segment/Segment:
 
 public:
     planet: Planet
