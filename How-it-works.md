@@ -48,7 +48,48 @@ WebGL **Handler** это простая низкоуровневая оберт�
 
 Openglobus QuadTree ...
 
-В базовом варианте сцена Planet включает в себя три квадро дерева, два на полюсах, и одно "большое" квадродерево описывающее область проекции веб-меркатора. Корневой узел этого квадродерева охватывает всю область веб меркатора, границы которого заданы от **x=-20037508.34**, **y=-20037508.34** до **x=20037508.34**, **y=20037508.34** в координатах меркатора, так-же это является нулевым уровнем (tileZoom) квадро дерева. Координаты следующих уровней вычисляются деление по полам текущего уровня, кол-во узлов на которое делится текущий уровень равно четырем, всего узлов на уровне равно `2^tileZoom` , где `tileZoom`- порядковый номер уровня (или глубины) в квадродереве. Класс квадолжерева описан в модуле [Node](https://github.com/openglobus/openglobus/blob/master/src/og/quadTree/Node.js), каждый узел инкапсулирует графическое представление участка планеты, которое описано в модуле [Segment](https://github.com/openglobus/openglobus/blob/master/src/og/segment/Segment.js)
+В базовом варианте сцена Planet включает в себя три квадро дерева, два на полюсах, и одно "большое" квадродерево описывающее область проекции веб-меркатора. Корневой узел этого квадродерева охватывает всю область веб меркатора, границы которого заданы от **x=-20037508.34**, **y=-20037508.34** до **x=20037508.34**, **y=20037508.34** в координатах меркатора, так-же это является нулевым уровнем (tileZoom) квадро дерева. Координаты следующих уровней вычисляются деление по полам текущего уровня, кол-во узлов на которое делится текущий уровень равно четырем, всего узлов на уровне равно `2^tileZoom` , где `tileZoom`- порядковый номер уровня (или глубины) в квадродереве. Класс квадолжерева описан в модуле [Node](https://github.com/openglobus/openglobus/blob/master/src/og/quadTree/Node.js), каждый узел инкапсулирует графическое представление участка планеты, которое описано в модуле [Segment](https://github.com/openglobus/openglobus/blob/master/src/og/segment/Segment.js).
+
+```
+Node:
+    neighbors: Node[]
+    nodes: Node[]
+    segment: Segment
+```
+
+```
+Segment:
+
+public:
+    planet: Planet
+
+    node: Node
+    bsphere: Sphere
+    bbox: Box
+
+    tileZoom: number
+    tilex: number
+    tileY: number
+
+    materials: Material[]
+
+    tempVertices: Float64Array
+    plainVertices: Float64Array
+    terrainVertices: Float64Array
+    normalMapNormals: Float64Array
+
+    normalMapTexture: GLTexture
+    indexBuffer: GLBuffer
+
+    readyToEngage: bool
+    plainProcessing: bool
+
+private:
+    _slices: Slice[]
+    _extent: Extent
+    _extentLonLat: Extent    
+```
+
 
 ...
 
