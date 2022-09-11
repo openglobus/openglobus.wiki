@@ -33,6 +33,7 @@ WebGL **Handler** это простая низкоуровневая оберт�
 
 ```
 webgl/Handler:
+
     canvas: HTMLCanvas
     gl: WebGLRenderingContext
     programs: ProgramController[]
@@ -59,17 +60,17 @@ webgl/Handler:
     addProgram(program: ProgramController, notActivate: bool): ProgramController
     removeProgram(name: string)
 
-    createStreamArrayBuffer(itemSize, numItems, usage, bites = 4) 
-    setStreamArrayBuffer(buffer, array, offset = 0)
-    createArrayBuffer(array, itemSize, numItems, usage)
-    createArrayBufferLength(size, usage)
-    createElementArrayBuffer(array, itemSize, numItems, usage)
+    createStreamArrayBuffer(itemSize: number, numItems: number, usage: GLUsage, bites = 4: number): WebGLBuffer
+    setStreamArrayBuffer(buffer: WebGLBuffer, array: TypedArray, offset = 0: number): WebGLBuffer
+    createArrayBuffer(array: TypedArray, itemSize: number, numItems: number, usage: GLUsage): WebGLBuffer
+    createArrayBufferLength(size: number, usage: GLUsage): WebGLBuffer
+    createElementArrayBuffer(array: TypedArray, itemSize: number, numItems: number, usage: GLUsage): WebGLBuffer
     ...
 
-    isWebGl2()
+    isWebGl2(): bool
 
-    setSize(w, h)
-    set pixelRatio(pr)
+    setSize(w: number, h: number)
+    set pixelRatio(pr: number)
 
     start()
     stop()
