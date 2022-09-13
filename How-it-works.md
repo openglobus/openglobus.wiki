@@ -31,7 +31,7 @@ Because we know the 3D coordinates of the node boundaries, which are represented
 
 WebGL **Handler** is a plain low-level WebGL API wrapper. The Handler is responsible for initializing the gl context, clearing and continuously rendering, calculating the time to process the frame, activating and deactivating WebGL extensions, initializing shaders, creating textures, buffers, etc. Handler is the base structure for working with WebGL API.
 
-
+Here is a short introduction of the Handler:
 ```
 webgl/Handler:
 
