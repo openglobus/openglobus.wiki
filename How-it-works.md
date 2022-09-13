@@ -94,7 +94,18 @@ For more convenient work with the renderer, an object of RenderNode helps. Rende
 
 For example, we want to add a scene in which air traffic is displayed, so we create an object inherited from RenderNode class, and then add the object into Planet _(also inherited from RenderNode)_ scene. Another example is a [Ruler](https://github.com/openglobus/openglobus/tree/master/src/og/control/ruler) control, where the scene contains two end markers, one line string, ruler length label, also, the scene handle mouse events, drawing, etc. Thus, working with custom scenes (RenderNode) is much more convenient.
 
-картинка
+```
+scene/RenderNode
+...
+
+```
+
+```
+scene/Planet
+...
+
+```
+
 
 **Openglobus QuadTree** 
 
