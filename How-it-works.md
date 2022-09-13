@@ -29,7 +29,8 @@ Because we know the 3D coordinates of the node boundaries, which are represented
 
 ### WebGL Handler, Renderer, RenderNode and Planet scene
 
-WebGL **Handler** это простая низкоуровневая обертка над webgl api. Handler отвечает за инициализизацию gl контекста, очистку и непрерывную отрисовку кадра, расчет времени на обработку кадра, активацию и деактивацию webgl extensions, инициализацию шейдеров, создание текстур, буферов т.д. Handler является базовой структурой библиотеки для работы с webgl api.
+WebGL **Handler** is a plain low-level WebGL API wrapper. The Handler is responsible for initializing the gl context, clearing and continuously rendering, calculating the time to process the frame, activating and deactivating WebGL extensions, initializing shaders, creating textures, buffers, etc. Handler is the base structure for working with WebGL API.
+
 
 ```
 webgl/Handler:
