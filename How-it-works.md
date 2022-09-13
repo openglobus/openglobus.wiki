@@ -79,7 +79,7 @@ webgl/Handler:
     setFrameCallback(callback: function)
 ```
 
-**Renderer** является движком, который отвечает за последовательность вызовов определенных функций, в результате выполнения которых происходит отображение на экране. Рендере использует Handler для выполенения низкоуровневых функций для отрисовки и анимации, так-же рендер следит за событиями мыши, клавиатуры и другими специфическими изменениями состояния движка и предоставляет удобный интрефейс для регистрации этих событий. В ренедерер инициализируются буфферы для постпроцессинга, камеры наблюдения, сцены и коллекции сущностей(см. далее). Рендерер включает в себя список контролов (плагинов) и сцен RenderNode.
+**Renderer** is an engine, which uses the Handler and makes function calls to draw a picture on the screen. Also, the renderer handle pointer, keyboard, etc. events and dispatch internal engine state change events, which you can easily subscribe to with the renderer events interface. Inside the renderer initialized buffers for post-processing, surveillance cameras, scenes, and collections of entities are initialized (see below). The renderer includes a list of controls (plugins) and RenderNode scenes.
 
 ```
 renderer/Renderer
