@@ -92,7 +92,7 @@ renderer/Renderer
 
 For more convenient work with the renderer, an object of RenderNode helps. RenderNode - is a scene, an object which could be active, or inactive, it has a virtual method `frame`, which is called on every animation frame when the renderer is running. RenderNode can contain child objects of the RenderNode class. The Planet class is also inherited from the RenderNode class, it describes the scene for rendering and working in a three-dimensional space planet, in this case, the Earth. 
 
-Например, мы хотим добавить сцену, в которой проирсходит отображение движения воздушного траффика. Лучше выделить эту сцену в отдельный объект, унаследованный от RenderNode и затем добавить эту сцену в родительскую сцену Planet. Еще пример можно найти в реализации конрола [Ruler](https://github.com/openglobus/openglobus/tree/master/src/og/control/ruler), в котором сценой служит объект в котором происходит отрисовка линейки, подписей, обработка нажатий и пепермещений мыши и т.д. Таким образом работать с выделенными сценами(RenderNode) гораздо удобнее.
+For example, we want to add a scene in which air traffic is displayed, so we create an object inherited from RenderNode class, and then add the object into Planet _(also inherited from RenderNode)_ scene. Another example is a [Ruler](https://github.com/openglobus/openglobus/tree/master/src/og/control/ruler) control, where the scene contains two end markers, one line string, ruler length label, also, the scene handle mouse events, drawing, etc. Thus, working with custom scenes (RenderNode) is much more convenient.
 
 картинка
 
