@@ -165,7 +165,7 @@ private:
 * ~~3D~~, 
 * ~~ECEF~~, 
 * ~~WebMercator~~, 
-* ~~~QuadTree~~~, 
+* ~~QuadTree~~, 
 * shaders, 
 * ~~RenderNode~~,
 * ~~renderer~~,
