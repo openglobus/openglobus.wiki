@@ -9,5 +9,3 @@ http://learnwebgl.brown37.net/
 ## Meanwhile
 
 Let me depict shortly a whole structure of openglobus engine.
-
-### 3D projection, Triangulation, and geodetic coordinates ECEF translation
