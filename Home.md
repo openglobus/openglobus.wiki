@@ -6,6 +6,4 @@ https://www.youtube.com/c/SketchpunkLabs/videos
 
 http://learnwebgl.brown37.net/
 
-## Meanwhile
-
-Let me depict shortly a whole structure of openglobus engine.
+Meanwhile, let me depict shortly a whole structure of openglobus engine.
