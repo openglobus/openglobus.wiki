@@ -1,0 +1,1 @@
+Detailed Planet scene description
