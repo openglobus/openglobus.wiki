@@ -112,7 +112,18 @@ For example, we want to add a scene in which air traffic is displayed, so we cre
 
 ```
 scene/RenderNode
-...
+
+public:
+    renderer = null;
+    drawMode: number;
+    lightEnabled: bool
+    entityCollections: EntityCollection[]
+    ...
+
+private:
+    _isActive: bool
+    _lights: LightSource[]
+    ...
 
 ```
 
