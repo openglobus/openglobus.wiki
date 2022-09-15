@@ -154,7 +154,24 @@ public:
     lightEnabled: bool
     entityCollections: EntityCollection[]
     ...
+ 
+    addNode(node: RenderNode)
+    ...
 
+    setActive(active: bool)
+    isActive(): bool
+    
+    assign(renderer: Renderer)
+    ...
+
+    remove()
+
+    addEntityCollection(entityCollection: EntityCollection, isHidden)
+    removeEntityCollection(entityCollection: EntityCollection)
+
+    addLight(light: LightSource)
+    ...
+        
 private:
     _isActive: bool
     _lights: LightSource[]
