@@ -70,7 +70,39 @@ webgl/Handler:
 ```
 renderer/Renderer
 
-...
+public:
+    div: HTMLElement
+    handler: Handler
+
+    exposure: number 3.01
+    gamma: number 0.47
+    backgroundColor: Vec3 = (115 / 255, 203 / 255, 249 / 255)
+
+    activeCamera: Camera
+
+    controls: Control[]
+
+    fontAtlas: FontAtlas
+
+    sceneFramebuffer: Framebuffer
+    blitFramebuffer: Framebuffer
+    toneMappingFramebuffer: Framebuffer
+   
+    ...
+
+private:
+    _renderNodesArr: RenderNode[]
+
+    _msaa: number 4
+    _internalFormat: string "RGBA16F"
+    _format: string "RGBA"
+    _type: string "FLOAT"
+
+    _entityCollections: EntityCollection
+
+    _currentOutput: string "screen", "heights", "picking"
+
+    ...
 
 ```
 
