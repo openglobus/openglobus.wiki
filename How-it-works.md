@@ -179,11 +179,12 @@ private:
 
 ```
 
+See more details in the [Planet](https://github.com/openglobus/openglobus/wiki/How-it-works#planet)
 ```
 scene/Planet
 
 TODO: MOST OF THE INTERESTING PART OF THE WIKI!!!
-I'll describe more it the [Planet](https://github.com/openglobus/openglobus/wiki/How-it-works#planet)
+...
 
 ```
 
