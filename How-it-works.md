@@ -89,6 +89,32 @@ public:
     toneMappingFramebuffer: Framebuffer   
     ...
 
+    initialize()
+    start()
+    ...
+
+    assignPickingColor(obj: any)
+    ...
+
+    getCenter()
+    getWidth()
+    getHeight()
+
+    addControl(control: Control)
+    ...
+
+    setCurrentScreen(screenName: string)
+
+    resize()
+
+    addNode(node: RenderNode)
+    ...
+
+    getMaxMSAA(internalFormat: string)
+
+    enqueueEntityCollectionsToDraw(entityCollection: EntityCollection)
+    
+
 private:
     _renderNodesArr: RenderNode[]
 
@@ -102,6 +128,15 @@ private:
     _currentOutput: string "screen", "heights", "picking"
     ...
 
+    _drawEntityCollections()
+    _screenFrameMSAA()
+    _screenFrameNoMSAA()
+
+    _drawPickingBuffer()
+    _drawDepthBuffer()
+
+    _readPickingColor()
+    ...
 ```
 
 **RenderNode** and **Planet**
