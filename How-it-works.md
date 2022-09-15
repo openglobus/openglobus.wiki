@@ -86,8 +86,7 @@ public:
 
     sceneFramebuffer: Framebuffer
     blitFramebuffer: Framebuffer
-    toneMappingFramebuffer: Framebuffer
-   
+    toneMappingFramebuffer: Framebuffer   
     ...
 
 private:
@@ -101,7 +100,6 @@ private:
     _entityCollections: EntityCollection
 
     _currentOutput: string "screen", "heights", "picking"
-
     ...
 
 ```
