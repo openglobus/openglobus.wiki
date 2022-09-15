@@ -195,6 +195,30 @@ quadTree/Node:
     neighbors: Node[]
     nodes: Node[]
     segment: Segment
+    ...
+    inFrustum: number
+    ...
+
+    createChildrenNodes()
+    createBounds()
+    getState()
+
+    getEqualNeighbor(side: number)
+    isBrother(node: Node)
+    
+    traverseTree(callback: func)
+    renderTree(cam: Camera, maxZoom: number, terrainReadySegment: Segment, stopLoading: bool)
+    addToRender()
+    getCommonSide(side: number)
+   
+    whileNormalMapCreating()
+    whileTerrainLoading()
+
+    destroy()
+    clearTree()
+    clearBranches()
+    destroyBranches()   
+    ...   
 ```
 
 ```
