@@ -191,7 +191,7 @@ TODO: MOST OF THE INTERESTING PART OF THE WIKI!!!
 ```
 
 
-### Openglobus QuadTree and Segments
+### QuadTree and Segments
 
 In the basic version, the Planet scene includes three quadtrees: two at the poles, and one "big" quadtree describing the web Mercator projection area between them. This quadtree's root node spans the entire web Mercator projection area, with boundaries set from **x=-20037508.34**, **y=-20037508.34** to **x=20037508.34**, **y=20037508.34** in Mercator coordinates, this is also zero zoom level of the quadtree. The coordinates of the next levels (nodes) are calculated by dividing each dimension(width, height) by two of the current level, the number of nodes into which the current level is divided is equal to four, total nodes in the level are equal to `2^tileZoom`, where `tileZoom` - number of the quadtree level, in other words, depth of the node of the tree. The quadtree class is described in the module [Node](https://github.com/openglobus/openglobus/blob/master/src/og/quadTree/Node.js), each node encapsulates a graphical representation of a portion (tile, segment) of the planet, which is described in the module [Segment](https://github.com/openglobus/openglobus/blob/master/src/og/segment/Segment.js).
 
