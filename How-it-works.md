@@ -13,7 +13,7 @@ The globe works with flat rectangular maps. A map is defined by its projection, 
 A quadtree is also convenient to use when filtering invisible nodes; displays only visible nodes. 
 Because we know the 3D coordinates of the node boundaries, which are represented by a bounding [sphere](https://github.com/openglobus/openglobus/blob/master/src/og/bv/Sphere.js) describing around the node, so we can determine whether the sphere (or node) falls into the scope of the observer's camera, the code is in the [Frustum](https://github.com/openglobus/openglobus/blob/a3f687a2077bec60b232307d3aa66fe768fdc05a/src/og/camera/Frustum.js#L266) module. [Frustum culling](https://en.wikipedia.org/wiki/Hidden_surface_determination#Viewing-frustum_culling) is the process of removing from the [rendering](https://en.wikipedia.org/wiki/Rendering_(computer_graphics)) process those objects that lie completely outside the viewing frustum. Rendering these objects would be a waste of resources since they are not directly visible.
 
-### WebGL Handler, Renderer, RenderNode and Planet scene
+### WebGL Handler
 
 WebGL **Handler** is a plain low-level WebGL API wrapper. The Handler is responsible for initializing the gl context, clearing and continuously rendering, calculating the time to process the frame, activating and deactivating WebGL extensions, initializing shaders, creating textures, buffers, etc. Handler is the base structure for working with WebGL API.
 
@@ -64,6 +64,8 @@ webgl/Handler:
     destroy()
     setFrameCallback(callback: function)
 ```
+
+### Renderer is an engine of openglobus
 
 **Renderer** is an engine, which uses the Handler and makes function calls to draw a picture on the screen. Also, the renderer handle pointer, keyboard, etc. events and dispatch internal engine state change events, which you can easily subscribe to with the renderer events interface. Inside the renderer initialized buffers for post-processing, surveillance cameras, scenes, and collections of entities are initialized (see below). The renderer includes a list of controls (plugins) and RenderNode scenes.
 
@@ -139,7 +141,7 @@ private:
     ...
 ```
 
-**RenderNode** and **Planet**
+### RenderNodes and Planet scene
 
 For more convenient work with the renderer, an object of RenderNode helps. RenderNode - is a scene, an object which could be active, or inactive, it has a virtual method `frame`, which is called on every animation frame when the renderer is running. RenderNode can contain child objects of the RenderNode class. The Planet class is also inherited from the RenderNode class, it describes the scene for rendering and working in a three-dimensional space planet, in this case, the Earth. 
 
@@ -189,7 +191,7 @@ TODO: MOST OF THE INTERESTING PART OF THE WIKI!!!
 ```
 
 
-**Openglobus QuadTree** 
+### Openglobus QuadTree and Segments
 
 In the basic version, the Planet scene includes three quadtrees: two at the poles, and one "big" quadtree describing the web Mercator projection area between them. This quadtree's root node spans the entire web Mercator projection area, with boundaries set from **x=-20037508.34**, **y=-20037508.34** to **x=20037508.34**, **y=20037508.34** in Mercator coordinates, this is also zero zoom level of the quadtree. The coordinates of the next levels (nodes) are calculated by dividing each dimension(width, height) by two of the current level, the number of nodes into which the current level is divided is equal to four, total nodes in the level are equal to `2^tileZoom`, where `tileZoom` - number of the quadtree level, in other words, depth of the node of the tree. The quadtree class is described in the module [Node](https://github.com/openglobus/openglobus/blob/master/src/og/quadTree/Node.js), each node encapsulates a graphical representation of a portion (tile, segment) of the planet, which is described in the module [Segment](https://github.com/openglobus/openglobus/blob/master/src/og/segment/Segment.js).
 
