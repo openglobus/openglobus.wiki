@@ -151,8 +151,8 @@ For example, we want to add a scene in which air traffic is displayed, so we cre
 scene/RenderNode
 
 public:
-    renderer = null;
-    drawMode: number;
+    renderer = null
+    drawMode: number
     lightEnabled: bool
     entityCollections: EntityCollection[]
     ...
@@ -184,9 +184,32 @@ private:
 See more details in the [Planet](https://github.com/openglobus/openglobus/wiki/How-it-works#planet)
 ```
 scene/Planet
+public:
+    ellipsoid: Ellipsoid
+    terrain: EmptyTerrain
+    camera: PlanetCamera
+    ...
 
-TODO: MOST OF THE INTERESTING PART OF THE WIKI!!!
-...
+protected:
+    _layers: Layer[]
+    _renderedNodes: Node[]
+    _heightFactor: number
+    ...
+
+    _quadTree: Node
+    _quadTreeNorth: Node
+    _quadTreeSouth: Node
+    ...
+
+    _ambient: Float32Array
+    _diffuse: Float32Array
+    _specular: Float32Array
+   ...
+
+   _tileLoader: Loader
+   _plainSegmentWorker: PlainSegmentWorker
+   _terrainWorker: TerrainWorker
+   
 
 ```
 
