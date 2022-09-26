@@ -184,11 +184,46 @@ private:
 See more details in the [Planet](https://github.com/openglobus/openglobus/wiki/How-it-works#planet)
 ```
 scene/Planet
+
 public:
     ellipsoid: Ellipsoid
     terrain: EmptyTerrain
     camera: PlanetCamera
+    events: Events
     ...
+
+    init()
+    setTerrain(terrain: EmptyTerrain)
+    ...
+
+    frame()
+    memClear()
+
+    getRayIntersectionEllipsoid(ray: Ray)
+    getCartesianFromPixelEllipsoid(px: Vec2)
+    getLonLatFromPixelEllipsoid(px: Vec2)
+    getCartesianFromMouseTerrain()
+    getCartesianFromPixelTerrain(px: Vec2)
+    getLonLatFromPixelTerrain(px: Vec2)
+
+    getPixelFromCartesian(coords: Vec3)
+    getPixelFromLonLat(lonlat: LonLat)
+
+    getDistanceFromPixelEllipsoid(px: Vec2)
+    getDistanceFromPixel(px: Vec2)
+
+    stopFlying()
+
+    viewExtent(extent: Extent)
+    flyExtent(extent, height, up, ampl, completeCallback, startCallback)
+    flyCartesian(cartesian, look, up, ampl, completeCallback, startCallback, frameCallback)
+    flyLonLat(lonlat, look, up, ampl, completeCallback, startCallback, frameCallback)
+    viewLonLat(lonlat: LonLat, up: Vec3)
+
+    getViewExtent(): Extent
+
+    async getHeightDefault(lonLat: LonLat): Promise<number>
+    async getHeightAboveELL(lonLat: LonLat): Promise<number>
 
 protected:
     _layers: Layer[]
@@ -209,7 +244,20 @@ protected:
    _tileLoader: Loader
    _plainSegmentWorker: PlainSegmentWorker
    _terrainWorker: TerrainWorker
+   ...
+
+   _preRender()
+   _preLoad()
+   ...
+
+   _collectRenderNodes()
+   _renderScreenNodesPASS()
+   _renderHeightPickingFramebufferPASS()
+   _renderColorPickingFramebufferPASS()
+   _renderDepthFramebufferPASS()
    
+   _collectVectorLayerCollections()   
+   ...
 
 ```
 
