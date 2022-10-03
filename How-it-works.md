@@ -336,7 +336,19 @@ Shaders are one of the most important parts of an engine. In the openglobus, eac
 
 ```
 webgl/Program
-...
+
+public:
+    name: string;
+    attributes: Object;
+    uniforms: Object;
+    
+    vertexShader: string;
+    fragmentShader: string;
+
+    gl: WebGLContext;
+
+protected:
+    _p: WebGLProgram
 ```
 ```
 webgl/ProgramController
