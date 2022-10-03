@@ -352,7 +352,21 @@ protected:
 ```
 ```
 webgl/ProgramController
-...
+
+public:
+    initialize();
+    activate();
+    deactivate();
+    remove();
+
+    isActive();
+
+    ...
+
+protected:
+   _program: Program;
+   _handler: Handler;
+   _activated: bool;
 ```
 
 
