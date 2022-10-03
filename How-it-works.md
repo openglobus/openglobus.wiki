@@ -331,7 +331,8 @@ private:
 ```
 
 ### ShaderProgram
-Шейдеры - зачастую, одна из самых сложных частей графического приложения, поэтому в опенглобусе шейдеры максимально независимые структуры. В таком случае они теряют возможность в оптимизации, но зато их просто поддерживать и они понятны. Шейдер инициализируется в объекте Program, а программа подключаются в ProgramController, который в свою очередь контролирует аквтивность программы во время выполнения кадра в хендлере Handler. С базовыми основами можно ознакомиться на [webglfundamentals](https://webglfundamentals.org/webgl/lessons/webgl-shaders-and-glsl.html) и здесь [Hello_GLSL](https://developer.mozilla.org/en-US/docs/Web/API/WebGL_API/By_example/Hello_GLSL)
+
+Shaders are one of the most important parts of an engine. In the openglobus, each shader program represents a separate module with its own vertex and fragment program codes and does not include any other external code. Each shader program runs in its own order, and only one program is active at a time. In this case, it's easy to understand and maintain the shaders. The shader is initialized inside the `Program` object, then the program instance is included in `ProgramController`, the controller controls the shader activity, and switches shaders when it's needed. Check the basics here [webglfundamentals](https://webglfundamentals.org/webgl/lessons/webgl-shaders-and-glsl.html) and here [Hello_GLSL](https://developer.mozilla.org/en-US/docs/Web/API/WebGL_API/By_example/Hello_GLSL)
 
 ```
 webgl/Program
