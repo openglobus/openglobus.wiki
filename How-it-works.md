@@ -371,11 +371,33 @@ protected:
 
 
 ### Controls
-Контрол или плагин, взял свое название из openlayers. Контрол имеет доступ ко всем интерфейсам движка. Контрол подключается к рендереру, или к сцене с планетой, в таком случае у контрола будет доступ непосредственно к объекту сцены т.е. планете через указатель `_planet`. В опенглобусе есть несколько основных контролов, Sun - для освещения планеты в соответствии с установленной датой и временем, MouseNavigation - для вращения и перемещения по сцене при помощи мыши и т.д. Любой пользовательский контрол должен быть наследован от базового контрола `BaseControl`, который подключается к движку.
 
+Control takes its name from the OpenLayers control class. Control has access to all interfaces of the engine. Control can be added to the renderer or scene object, in this case, control will have the scene object pointer, for instance, `_planet`. In openglobus, there are few initial controls, which improve planet functionality. For instance, `Sun` - a control which rotates sun light source depending on the local time and height above the planet, `MouseNavigation` helps to move the camera around a planet scene with a mouse pointer, etc. Each control has to be inherited from the base `Control`.
 ```
 control/BaseControl
-...
+
+protected:
+    _id: number;
+    _name: string;
+    _active: bool;
+
+public:    
+    renderer: Renderer;
+    autoActivate: bool;
+    
+    addTo(object: Renderer | RenderNode);
+    remove();
+    activate();
+    deactivate();
+    isActive(): bool;
+    isEqual(control: Control): bool;
+
+virtual:
+    oninit()
+    onadd()
+    onremove()
+    onactivate()
+    ondeactivate()
 ```
 
 ### Cameras
