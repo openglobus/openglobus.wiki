@@ -1,3 +1,5 @@
+First, check this out:
+
 https://webglfundamentals.org/webgl/lessons/webgl-fundamentals.html
 
 https://www.youtube.com/c/SketchpunkLabs/videos
