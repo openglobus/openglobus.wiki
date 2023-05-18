@@ -400,8 +400,30 @@ virtual:
     ondeactivate()
 ```
 
+#### Example
+TODO: describe an example
+
 ### Cameras
-...
+В глобусе используется тип PlanetCamera, наследник от класса Camera. PlanetCamera обладает дополнительными свойствами и методами для работы с Planet сценой, напрмиер обладает географичесикми координатами.
+
+camera/Camera
+
+protected:
+
+public:
+
+virtual:
+
+
+camera/PlanetCamera extends Camera
+
+private:
+
+protected:
+
+public:
+
+
 
 ### Planet
 ...
