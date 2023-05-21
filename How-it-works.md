@@ -7,7 +7,7 @@ Let's say you are in the XYZ coordinate equal to (0,0,1), and looking at the cen
 
 The globe - a map - is a plane on which the surface of the earth is projected, and works with geographic coordinates only. In other words, we see a plane map in 3D space, that looks like a sphere. Geographic coordinates are input data for the globe rendering pipeline.
 
-TODO: globe rendering RENDERING PIPELINE
+`TODO: globe rendering RENDERING PIPELINE`
 
 To transform geographic coordinates in three-dimensional, the transformation formula is used [geodetic to ECEF coordinates](https://en.wikipedia.org/wiki/Geographic_coordinate_conversion), and in the code: [ellipsoid.lonLatToCartesian](https://github.com/openglobus/openglobus/blob/f1753607dbae3eac0d41e2fa8f971c0fd69f0126/src/og/ellipsoid/Ellipsoid.js#L315).
 
