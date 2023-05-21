@@ -5,7 +5,10 @@ Let's say you are in the XYZ coordinate equal to (0,0,1), and looking at the cen
 ![image](https://user-images.githubusercontent.com/5452251/188640703-b32f6a97-f1eb-4e79-b399-1354876be3b3.png)
 
 
-Actually, the globe - a map, is a plane on which the surface of the earth is projected, and works with geographic coordinates only. In other words, we see a plane map in 3D space, that looks like a sphere. Geographic coordinates are input data for the globe rendering pipeline.
+The globe - a map - is a plane on which the surface of the earth is projected, and works with geographic coordinates only. In other words, we see a plane map in 3D space, that looks like a sphere. Geographic coordinates are input data for the globe rendering pipeline.
+
+TODO: globe rendering RENDERING PIPELINE
+
 To transform geographic coordinates in three-dimensional, the transformation formula is used [geodetic to ECEF coordinates](https://en.wikipedia.org/wiki/Geographic_coordinate_conversion), and in the code: [ellipsoid.lonLatToCartesian](https://github.com/openglobus/openglobus/blob/f1753607dbae3eac0d41e2fa8f971c0fd69f0126/src/og/ellipsoid/Ellipsoid.js#L315).
 
 The globe works with flat rectangular maps. A map is defined by its projection, for instance, [Mercator Projection](https://en.wikipedia.org/wiki/Mercator_projection) - EPSG:3857 is the default map projection for globe maps, because it is widely used in many mapping services _(also the globe supports maps in EPSG:4326 projection)_. A flat rectangular map can be easily represented as a [quad-tree](https://en.wikipedia.org/wiki/Quadtree), that's why you can see the squares when the map is loading. Each of these squares is a [node of the quad-tree of the globe](https://github.com/openglobus/openglobus/blob/master/src/og/quadTree/Node.js).
