@@ -4,7 +4,14 @@
 
 Для подготовки тайлов с рельефом помогает набор инструментов из библиотеки [openglobus/gdal-rio](https://github.com/openglobus/gdal-rio). gdal-rio позволяет создавать тайлы с рельефом используя источник в виде одного zip файла c файлами geotif, каталога с файлами geotif, архива с облаками точек в файлах las, одного файла облака точек в формате las и каталога с облаками точек - las файлами. gdal-rio использует opendronemap/odm, rasterio, gdal и rgbify исптрументы и библиотеки.
 
-### Основной инструмент создания рельефа из файла GeoTiff [tif2tiles.sh](https://github.com/openglobus/gdal-rio/blob/main/tif2tiles.sh)
+### Подготовительный шаг
+
+1. Склонируйте репозиторий https://github.com/openglobus/gdal-rio
+2. В папке репозитория выполните установку докера `docker build -t gdal-rio .`
+
+### 1. Пример создания тайлов с рельефом из папки с GeoTiff фалами
+
+Основной инструмент создания рельефа из файла GeoTiff [tif2tiles.sh](https://github.com/openglobus/gdal-rio/blob/main/tif2tiles.sh)
 
 ```
 # Options:
@@ -21,8 +28,10 @@
 # 2) ./tif2tiles.sh --mount /mnt/d/terrain/andorra --s_folder ./ --dest /dest --zoom 1-4 --src_epsg 27563
 ```
 
+### 2. Пример создания тайлов с рельефом из zip архива c GeoTif файлами рельефов
 
-### Создание GeoTiff файла с рельефом из облака точек в формате las [las2tif.sh](https://github.com/openglobus/gdal-rio/blob/main/las2tif.sh)
+### 3. Пример создание одного GeoTiff файла с рельефом из одного las файла облака точек [las2tif.sh](https://github.com/openglobus/gdal-rio/blob/main/las2tif.sh)
+
 ```
 #!/bin/bash
 # 
@@ -39,7 +48,7 @@
 # ./las2tif.sh --mount /mnt/d/terrain/usa/chicago --filename LAS_17758875.las --resolution 0.25
 ```
 
-### Конвертация каталога с las файлами облаков точек в каталог с файлами GeoTif рельефа [las2tif_folder.sh](https://github.com/openglobus/gdal-rio/blob/main/las2tif_folder.sh)
+### 4. Привер создания каталога с файлами рельефа GeoTiff из каталога с las файлами облаков точек [las2tif_folder.sh](https://github.com/openglobus/gdal-rio/blob/main/las2tif_folder.sh)
 
 ```
 #!/bin/bash
@@ -56,11 +65,11 @@
 # ./las2tif_folder.sh --folder /mnt/d/terrain/usa/chicago --resolution 0.25
 ```
 
-### Визуализация полученного рельефа
+### 5. Визуализация полученного рельефа
 
 Подключение к OpenGlobus при помощи провайлера рельефа MapboxTerrain
 
-Примеры:
+Рабчие примеры:
 
 https://sandbox.openglobus.org/examples/customHiresTerrain
 https://sandbox.openglobus.org/examples/elevationProfile
