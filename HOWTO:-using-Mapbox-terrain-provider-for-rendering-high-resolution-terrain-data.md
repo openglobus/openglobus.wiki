@@ -1,16 +1,66 @@
-TODO
+Опенглобус так-же поддерживает отображения и работу с DSM и DEM рельефом, формат тайлов, который был предложен и используется в Mapbox https://docs.mapbox.com/data/tilesets/reference/mapbox-terrain-rgb-v1/
 
-https://github.com/openglobus/gdal-rio
+Для отображения рельефа, сперва необходимо создать каталог с тайлами рельефа. Базовым источником для создания тафлов является файл в формате geotiff с рельефом. 
 
-LIDAR point cloud LAZ to GeoTIF
+Для подготовки тайлов с рельефом помогает набор инструментов из библиотеки [openglobus/gdal-rio](https://github.com/openglobus/gdal-rio). gdal-rio позволяет создавать тайлы с рельефом используя источник в виде одного zip файла c файлами geotif, каталога с файлами geotif, архива с облаками точек в файлах las, одного файла облака точек в формате las и каталога с облаками точек - las файлами. gdal-rio использует opendronemap/odm, rasterio, gdal и rgbify исптрументы и библиотеки.
 
-[docker opendronemap/odm
-](https://hub.docker.com/r/opendronemap/odm)
+### Основной инструмент создания рельефа из файла GeoTiff [tif2tiles.sh](https://github.com/openglobus/gdal-rio/blob/main/tif2tiles.sh)
 
-docker run -ti --rm -v /home/mike:/input --entrypoint /code/contrib/pc2dem/pc2dem.py opendronemap/odm /input/<file.las>  --resolution 1.0
+```
+# Options:
+#   --mount ...
+#   --s_zip | --s_folder ...
+#   --dest ...
+#   --zoom ...
+#   [--src_epsg] ...
+#   
+# Example: 
+#
+# 1) ./tif2tiles.sh --mount /mnt/d/terrain/nz --s_zip /mnt/d/terrain/nz/lds-canterbury-amberley-lidar-1m-dem-2012-GTiff.zip --dest /dest --zoom 1-4
+#
+# 2) ./tif2tiles.sh --mount /mnt/d/terrain/andorra --s_folder ./ --dest /dest --zoom 1-4 --src_epsg 27563
+```
 
-Creating elevation tiles
 
-docker run -it --rm -v /media:/media gdal-rio /bin/bash ./exec.sh 1 16 /media/source/Canary20m /media/heights/public/canary20m
+### Создание GeoTiff файла с рельефом из облака точек в формате las [las2tif.sh](https://github.com/openglobus/gdal-rio/blob/main/las2tif.sh)
+```
+#!/bin/bash
+# 
+# Uses opendronemap/odm docker
+# Install: docker pull opendronemap/odm
+#
+# Options:
+#   --mount ...
+#   --filename ...
+#   --resolution ...
+#   
+# Example: 
+#
+# ./las2tif.sh --mount /mnt/d/terrain/usa/chicago --filename LAS_17758875.las --resolution 0.25
+```
 
-Gets geoTiff files from /media/source/Canary20m and creates rgba tiles inside /media/heights/public/canary20m
+### Конвертация каталога с las файлами облаков точек в каталог с файлами GeoTif рельефа [las2tif_folder.sh](https://github.com/openglobus/gdal-rio/blob/main/las2tif_folder.sh)
+
+```
+#!/bin/bash
+# 
+# Uses opendronemap/odm docker
+# Install: docker pull opendronemap/odm
+#
+# Options:
+#   --folder ...
+#   --resolution ...
+#   
+# Example: 
+#
+# ./las2tif_folder.sh --folder /mnt/d/terrain/usa/chicago --resolution 0.25
+```
+
+### Визуализация полученного рельефа
+
+Подключение к OpenGlobus при помощи провайлера рельефа MapboxTerrain
+
+Примеры:
+
+https://sandbox.openglobus.org/examples/customHiresTerrain
+https://sandbox.openglobus.org/examples/elevationProfile
