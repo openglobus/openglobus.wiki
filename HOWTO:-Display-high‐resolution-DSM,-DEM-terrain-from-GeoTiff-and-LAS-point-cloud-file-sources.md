@@ -11,7 +11,7 @@
 1. Склонируйте репозиторий https://github.com/openglobus/gdal-rio
 2. В папке репозитория выполните установку докера `docker build -t gdal-rio .`
 
-### 1. Пример создания тайлов с рельефом из папки с GeoTiff фалами
+### Пример создания тайлов с рельефом из папки с GeoTiff фалами
 
 Основной инструмент создания рельефа из файла GeoTiff [tif2tiles.sh](https://github.com/openglobus/gdal-rio/blob/main/tif2tiles.sh)
 
@@ -39,11 +39,11 @@
 `./tif2tiles.sh --mount /mnt/d/terrain/andorra --s_folder ./ --dest /dest --zoom 1-4 --src_epsg 27563`
 
 
-### 2. Пример создания тайлов с рельефом из zip архива c GeoTif файлами рельефов
+### Пример создания тайлов с рельефом из zip архива c GeoTif файлами рельефов
 
 `./tif2tiles.sh --mount /mnt/d/terrain/nz --s_zip /mnt/d/terrain/nz/lds-canterbury-amberley-lidar-1m-dem-2012-GTiff.zip --dest /dest --zoom 1-4`
 
-### 3. Пример создание одного GeoTiff файла с рельефом из одного las файла облака точек [las2tif.sh](https://github.com/openglobus/gdal-rio/blob/main/las2tif.sh)
+### Пример создание одного GeoTiff файла с рельефом из одного las файла облака точек [las2tif.sh](https://github.com/openglobus/gdal-rio/blob/main/las2tif.sh)
 
 Для работы скрипта необходимо установить opendronemap/odm. :Для этого выполните комманду `docker pull opendronemap/odm`.
 
@@ -57,7 +57,7 @@
 `./las2tif.sh --mount /mnt/d/terrain/usa/chicago --filename LAS_17758875.las --resolution 0.25`
 
 
-### 4. Пример создания каталога с файлами рельефа GeoTiff из каталога с las файлами облаков точек [las2tif_folder.sh](https://github.com/openglobus/gdal-rio/blob/main/las2tif_folder.sh)
+### Пример создания каталога с файлами рельефа GeoTiff из каталога с las файлами облаков точек [las2tif_folder.sh](https://github.com/openglobus/gdal-rio/blob/main/las2tif_folder.sh)
 
 Для работы скрипта необходимо установить opendronemap/odm. :Для этого выполните комманду `docker pull opendronemap/odm`.
 
@@ -70,7 +70,7 @@
 `./las2tif_folder.sh --folder /mnt/d/terrain/usa/chicago --resolution 0.25`
 
 
-### 5. Визуализация полученного рельефа
+### Визуализация полученного рельефа
 
 Подключение к OpenGlobus при помощи провайдера рельефа MapboxTerrain
 
