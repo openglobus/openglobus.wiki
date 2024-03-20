@@ -32,6 +32,8 @@
 
 ### 2. Пример создания тайлов с рельефом из zip архива c GeoTif файлами рельефов
 
+`./tif2tiles.sh --mount /mnt/d/terrain/nz --s_zip /mnt/d/terrain/nz/lds-canterbury-amberley-lidar-1m-dem-2012-GTiff.zip --dest /dest --zoom 1-4`
+
 ### 3. Пример создание одного GeoTiff файла с рельефом из одного las файла облака точек [las2tif.sh](https://github.com/openglobus/gdal-rio/blob/main/las2tif.sh)
 
 ```
@@ -70,6 +72,14 @@
 ### 5. Визуализация полученного рельефа
 
 Подключение к OpenGlobus при помощи провайлера рельефа MapboxTerrain
+
+```
+    var highResTerrain = new MapboxTerrain("MyTerrain", {
+        maxZoom: 19,
+        url: "//localhost:8080/myterrain/{z}/{x}/{y}.png",
+        gridSizeByZoom: [64, 32, 16, 8, 8, 8, 8, 16, 16, 16, 16, 16, 32, 32, 32, 64, 64, 64, 64, 32, 16, 8]
+    });
+```
 
 Рабчие примеры:
 
