@@ -22,13 +22,22 @@
 #   --dest ...
 #   --zoom ...
 #   [--src_epsg] ...
-#   
-# Example: 
-#
-# 1) ./tif2tiles.sh --mount /mnt/d/terrain/nz --s_zip /mnt/d/terrain/nz/lds-canterbury-amberley-lidar-1m-dem-2012-GTiff.zip --dest /dest --zoom 1-4
-#
-# 2) ./tif2tiles.sh --mount /mnt/d/terrain/andorra --s_folder ./ --dest /dest --zoom 1-4 --src_epsg 27563
+...
 ```
+`--mount` - это ...
+
+`--s_zip` | `--s_folder` - это ...
+
+`--dest` - это ...
+
+`--zoom `- это ...
+
+[`--src_epsg`] - это ...
+
+
+
+`./tif2tiles.sh --mount /mnt/d/terrain/andorra --s_folder ./ --dest /dest --zoom 1-4 --src_epsg 27563`
+
 
 ### 2. Пример создания тайлов с рельефом из zip архива c GeoTif файлами рельефов
 
@@ -36,42 +45,34 @@
 
 ### 3. Пример создание одного GeoTiff файла с рельефом из одного las файла облака точек [las2tif.sh](https://github.com/openglobus/gdal-rio/blob/main/las2tif.sh)
 
+Для работы скрипта необходимо установить opendronemap/odm. :Для этого выполните комманду `docker pull opendronemap/odm`.
+
 ```
-#!/bin/bash
-# 
-# Uses opendronemap/odm docker
-# Install: docker pull opendronemap/odm
-#
 # Options:
 #   --mount ...
 #   --filename ...
 #   --resolution ...
-#   
-# Example: 
-#
-# ./las2tif.sh --mount /mnt/d/terrain/usa/chicago --filename LAS_17758875.las --resolution 0.25
 ```
 
-### 4. Привер создания каталога с файлами рельефа GeoTiff из каталога с las файлами облаков точек [las2tif_folder.sh](https://github.com/openglobus/gdal-rio/blob/main/las2tif_folder.sh)
+`./las2tif.sh --mount /mnt/d/terrain/usa/chicago --filename LAS_17758875.las --resolution 0.25`
+
+
+### 4. Пример создания каталога с файлами рельефа GeoTiff из каталога с las файлами облаков точек [las2tif_folder.sh](https://github.com/openglobus/gdal-rio/blob/main/las2tif_folder.sh)
+
+Для работы скрипта необходимо установить opendronemap/odm. :Для этого выполните комманду `docker pull opendronemap/odm`.
 
 ```
-#!/bin/bash
-# 
-# Uses opendronemap/odm docker
-# Install: docker pull opendronemap/odm
-#
 # Options:
 #   --folder ...
 #   --resolution ...
-#   
-# Example: 
-#
-# ./las2tif_folder.sh --folder /mnt/d/terrain/usa/chicago --resolution 0.25
 ```
+
+`./las2tif_folder.sh --folder /mnt/d/terrain/usa/chicago --resolution 0.25`
+
 
 ### 5. Визуализация полученного рельефа
 
-Подключение к OpenGlobus при помощи провайлера рельефа MapboxTerrain
+Подключение к OpenGlobus при помощи провайдера рельефа MapboxTerrain
 
 ```
     var highResTerrain = new MapboxTerrain("MyTerrain", {
