@@ -11,7 +11,7 @@
 1. Вам понадобится docker. Установите его.
 2. Склонируйте репозиторий https://github.com/openglobus/gdal-rio
 3. В папке репозитория выполните установку докер-образа `docker build -t gdal-rio .`
-4. Скачайте пример GeoTiff файла с рельефом [USGS_one_meter_x32y413_UT_ZionNP_QL2_2016.tif](https://drive.google.com/file/d/13EaxGgp4gUT483KC8DEAHd17EsPL9gy7/view?usp=drive_link)
+4. Скачайте пример каталога с GeoTiff файлами рельефов [Скачать каталог с файлами](https://drive.google.com/file/d/13EaxGgp4gUT483KC8DEAHd17EsPL9gy7/view?usp=drive_link)
 
 ### 2. Cоздания тайлов с рельефом из папки с GeoTiff фалами
 
@@ -30,16 +30,19 @@
 [`--src_epsg`] - это ...
 
 Пример:
-1) Создадим папку `mkdir -p ~/terrain/usgs/src` и поместим в нее наш геотиф `USGS_one_meter_x32y413_UT_ZionNP_QL2_2016.tif`.
+1) Создадим папку `mkdir -p ~/terrain/usgs/src` и поместим в нее GeoTiff файлы с рельефом из каталога.
 2) Заходим в папку с **gdal-rio**, и выполняем скрипт
 `./tif2tiles.sh --mount ~/terrain/usgs --s_folder ./src --dest /dest --zoom 1-4 --src_epsg 27563`
 
 
 ### 3. Cоздания тайлов с рельефом из zip архива c GeoTif файлами рельефов
 
-Пути для выполнения скрипта для архива немного отличаются от того что мы делали в случае с папкой, но по сути смысл один и тот-же. Сперва архив распаковывается во временный каталог, который затем монтируется в докере. Команда выглядит так:
+Пути для выполнения скрипта для архива немного отличаются от того что мы делали в случае с папкой. Сперва архив распаковывается во временный каталог, который затем монтируется в докере и запусается основной скрипт. Команда для запуска выглядит так:
 
-`./tif2tiles.sh --mount /mnt/d/terrain/nz --s_zip /mnt/d/terrain/nz/lds-canterbury-amberley-lidar-1m-dem-2012-GTiff.zip --dest /dest --zoom 1-4`
+1) Поместим архив usgs_example.zip с GeoTif файлами в папку `~/terrain/usgs`
+2) Заходим в папку с **gdal-rio**, и выполняем скрипт
+`./tif2tiles.sh --mount ~/terrain/usgs --s_zip ~/terrain/usgs/usgs_example.zip --dest /dest --zoom 1-4`
+
 
 ### Пример создание одного GeoTiff файла с рельефом из одного las файла облака точек [las2tif.sh](https://github.com/openglobus/gdal-rio/blob/main/las2tif.sh)
 
@@ -55,6 +58,7 @@
 `./las2tif.sh --mount /mnt/d/terrain/usa/chicago --filename LAS_17758875.las --resolution 0.25`
 
 
+
 ### 4. Cоздания каталога с файлами рельефа GeoTiff из каталога с las файлами облаков точек [las2tif_folder.sh](https://github.com/openglobus/gdal-rio/blob/main/las2tif_folder.sh)
 
 Для работы скрипта необходимо установить opendronemap/odm. :Для этого выполните комманду `docker pull opendronemap/odm`.
@@ -66,6 +70,7 @@
 ```
 
 `./las2tif_folder.sh --folder /mnt/d/terrain/usa/chicago --resolution 0.25`
+
 
 
 ### 5. Визуализация полученного рельефа
