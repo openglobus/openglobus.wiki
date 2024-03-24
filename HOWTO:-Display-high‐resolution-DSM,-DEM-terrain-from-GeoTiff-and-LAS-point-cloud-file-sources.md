@@ -8,22 +8,17 @@
 
 ### 1. Подготовительный шаг
 
-1. Склонируйте репозиторий https://github.com/openglobus/gdal-rio
-2. В папке репозитория выполните установку докера `docker build -t gdal-rio .`
+1. Вам понадобится docker. Установите его.
+2. Склонируйте репозиторий https://github.com/openglobus/gdal-rio
+3. В папке репозитория выполните установку докер-образа `docker build -t gdal-rio .`
+4. Скачайте пример GeoTiff файла с рельефом [USGS_one_meter_x32y413_UT_ZionNP_QL2_2016.tif](https://drive.google.com/file/d/13EaxGgp4gUT483KC8DEAHd17EsPL9gy7/view?usp=drive_link)
 
-### 2. Пример создания тайлов с рельефом из папки с GeoTiff фалами
+### 2. Cоздания тайлов с рельефом из папки с GeoTiff фалами
 
 Основной инструмент создания рельефа из файла GeoTiff [tif2tiles.sh](https://github.com/openglobus/gdal-rio/blob/main/tif2tiles.sh)
 
-```
-# Options:
-#   --mount ...
-#   --s_zip | --s_folder ...
-#   --dest ...
-#   --zoom ...
-#   [--src_epsg] ...
-...
-```
+`./tif2tiles.sh --mount <path> --s_folder | --s_zip <path> --dest <path> --zoom <min-max> [--src_epsg <epsg>]`
+
 `--mount` - это ...
 
 `--s_zip` | `--s_folder` - это ...
@@ -34,12 +29,15 @@
 
 [`--src_epsg`] - это ...
 
+Пример:
+1) Создадим папку `mkdir -p ~/terrain/usgs/src` и поместим в нее наш геотиф `USGS_one_meter_x32y413_UT_ZionNP_QL2_2016.tif`.
+2) Заходим в папку с **gdal-rio**, и выполняем скрипт
+`./tif2tiles.sh --mount ~/terrain/usgs --s_folder ./src --dest /dest --zoom 1-4 --src_epsg 27563`
 
 
-`./tif2tiles.sh --mount /mnt/d/terrain/andorra --s_folder ./ --dest /dest --zoom 1-4 --src_epsg 27563`
+### 3. Cоздания тайлов с рельефом из zip архива c GeoTif файлами рельефов
 
-
-### 3. Пример создания тайлов с рельефом из zip архива c GeoTif файлами рельефов
+Пути для выполнения скрипта для архива немного отличаются от того что мы делали в случае с папкой, но по сути смысл один и тот-же. Сперва архив распаковывается во временный каталог, который затем монтируется в докере. Команда выглядит так:
 
 `./tif2tiles.sh --mount /mnt/d/terrain/nz --s_zip /mnt/d/terrain/nz/lds-canterbury-amberley-lidar-1m-dem-2012-GTiff.zip --dest /dest --zoom 1-4`
 
@@ -57,7 +55,7 @@
 `./las2tif.sh --mount /mnt/d/terrain/usa/chicago --filename LAS_17758875.las --resolution 0.25`
 
 
-### 4. Пример создания каталога с файлами рельефа GeoTiff из каталога с las файлами облаков точек [las2tif_folder.sh](https://github.com/openglobus/gdal-rio/blob/main/las2tif_folder.sh)
+### 4. Cоздания каталога с файлами рельефа GeoTiff из каталога с las файлами облаков точек [las2tif_folder.sh](https://github.com/openglobus/gdal-rio/blob/main/las2tif_folder.sh)
 
 Для работы скрипта необходимо установить opendronemap/odm. :Для этого выполните комманду `docker pull opendronemap/odm`.
 
@@ -82,7 +80,7 @@
     });
 ```
 
-Рабчие примеры:
+Готовые примеры:
 
 https://sandbox.openglobus.org/examples/customHiresTerrain
 https://sandbox.openglobus.org/examples/elevationProfile
