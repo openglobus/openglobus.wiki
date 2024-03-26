@@ -8,7 +8,7 @@ OpenGlobus может отображать и работать с DSM и DEM р�
 
 ### 1. Подготовительный шаг
 
-1. Вам понадобится docker. Установите его.
+1. Установите docker.
 2. Склонируйте репозиторий https://github.com/openglobus/gdal-rio
 3. В папке репозитория выполните установку докер-образа `docker build -t gdal-rio .`
 4. Скачайте пример каталога с GeoTiff файлами рельефов [Скачать каталог с файлами](https://drive.google.com/file/d/13EaxGgp4gUT483KC8DEAHd17EsPL9gy7/view?usp=drive_link)
