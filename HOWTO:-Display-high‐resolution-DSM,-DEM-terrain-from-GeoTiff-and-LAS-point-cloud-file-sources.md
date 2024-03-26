@@ -17,9 +17,12 @@ OpenGlobus может отображать и работать с DSM и DEM р�
 
 Основной инструмент создания рельефа из файла GeoTiff [tif2tiles.sh](https://github.com/openglobus/gdal-rio/blob/main/tif2tiles.sh)
 
+
 `./tif2tiles.sh --mount <path> --s_folder | --s_zip <path> --dest <path> --zoom <min-max> [--src_epsg <epsg>]`
 
-Где:
+
+**Где:**
+
 `--mount` - это путь к папке, которая будет примонтирована к докеру, в качестве корневого каталога. Относительно нее указывается источник с geotiff фалами в параметре `--s_folder` и `--dest`. С той разницей, что в параметре `--dest` нужно указывать абсолютный путь, т.к. он используеся в докере примонтированной папки.
 
 `--s_zip` | `--s_folder` - это путь к источникам данных, где s_zip означает что источником является архив с фалами geotiff, а s_folder папка с geotif файлами.
@@ -30,7 +33,9 @@ OpenGlobus может отображать и работать с DSM и DEM р�
 
 [`--src_epsg`] - Опционально можно использовать этот параметр, если у вас специфическая проекция. Например если gdal не понимает исходную проекциюи и не может созать тайлы в проекции EPSG:3857, либо делает это не в том месте на глобусе. Можно указать в этом параметре специфическую исходную проекцию geotif, например `--src_epsg 21390`
 
-Пример:
+
+**Пример:**
+
 1) Создадим папку `mkdir -p ~/terrain/usgs/src` и поместим в нее GeoTiff файлы с рельефом из каталога.
 2) Заходим в папку с **gdal-rio**, и выполняем скрипт
 `./tif2tiles.sh --mount ~/terrain/usgs --s_folder ./src --dest /dest --zoom 1-17`
@@ -42,7 +47,9 @@ OpenGlobus может отображать и работать с DSM и DEM р�
 
 Пути для выполнения скрипта для архива немного отличаются от того что мы делали в случае с папкой. Сперва архив распаковывается во временный каталог, который затем монтируется в докере и запусается основной скрипт. В результате выполнения скрипта будет создана папка **~/terrain/usgs/dest** (если она существует из предыдущего примера, удалите ее). 
 
-Пример:
+
+**Пример:**
+
 1) Поместим архив usgs.zip с GeoTif файлами в папку `~/terrain/usgs/src`
 2) Заходим в папку с **gdal-rio**, и выполняем скрипт
 `./tif2tiles.sh --mount ~/terrain/usgs --s_zip ~/terrain/usgs/src/usgs.zip --dest /dest --zoom 1-7`
@@ -52,14 +59,19 @@ OpenGlobus может отображать и работать с DSM и DEM р�
 
 Для работы скрипта необходимо установить opendronemap/odm. :Для этого выполните комманду `docker pull opendronemap/odm`.
 
+
 `./las2tif.sh --mount <path> --filename <filename> --resolution <resolution>`
 
-Где:
+
+**Где:**
+
 `--mount` ...
 `--filename` ...
 `--resolution` ...
 
-Пример:
+
+**Пример:**
+
 1) Создадим папку `mkdir -p ~/terrain/lidar/src`.
 2) Cкачайте файл `SOCO_0025_297.laz` и поместите в папку `~/terrain/lidar/src`
 3) Из папки с репозиторием **gdal-rio** Выполните команду: `./las2tif.sh --mount ~/terrain/lidar/src --filename SOCO_0025_297.laz --resolution 0.5`
@@ -72,11 +84,16 @@ OpenGlobus может отображать и работать с DSM и DEM р�
 
 Для работы скрипта необходимо установить opendronemap/odm. :Для этого выполните комманду `docker pull opendronemap/odm`.
 
+
 `./las2tif_folder.sh --folder <path> --resolution <resolution>`
+
+
+**Где:**
 
 `--folder` ...
 `--resolution` ...
 
+**Пример:**
 
 `./las2tif_folder.sh --folder /mnt/d/terrain/usa/chicago --resolution 0.25`
 
