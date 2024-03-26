@@ -74,6 +74,8 @@ OpenGlobus может отображать и работать с DSM и DEM р�
 
 **Пример:**
 
+Данные были получены из доступного источника https://www.arcgis.com/home/webmap/viewer.html?webmap=26c0c08f9fcc47c4b905b7e109e38b70&extent=-123.3547,38.4237,-122.6316,38.7816
+
 1) Создадим папку `mkdir -p ~/terrain/lidar/src`.
 2) Cкачайте файл [SOCO_0025_297.laz](https://drive.google.com/file/d/13Wvy7a72Pgor0NJ53FLz2zhM2SSrORPw/view?usp=sharing) и поместите в папку `~/terrain/lidar/src`
 3) Из папки с репозиторием **gdal-rio** Выполните команду: `./las2tif.sh --mount ~/terrain/lidar/src --filename SOCO_0025_297.laz --resolution 0.5`
