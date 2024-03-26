@@ -55,7 +55,7 @@ OpenGlobus может отображать и работать с DSM и DEM р�
 `./tif2tiles.sh --mount ~/terrain/usgs --s_zip ~/terrain/usgs/src/usgs.zip --dest /dest --zoom 1-7`
 
 
-### 4. Пример создание GeoTiff файла с рельефом из las файла облака точек [las2tif.sh](https://github.com/openglobus/gdal-rio/blob/main/las2tif.sh)
+### 4. Пример создание GeoTiff файла с рельефом из las/laz файла облака точек [las2tif.sh](https://github.com/openglobus/gdal-rio/blob/main/las2tif.sh)
 
 Для работы скрипта необходимо установить **opendronemap/odm**. Для этого выполните комманду `docker pull opendronemap/odm`.
 
@@ -82,9 +82,9 @@ OpenGlobus может отображать и работать с DSM и DEM р�
 
 
 
-### 5. Cоздание рельефа по из las файлов облаков точек [las2tif_folder.sh](https://github.com/openglobus/gdal-rio/blob/main/las2tif_folder.sh)
+### 5. Cоздание рельефа по из las/laz файлов облаков точек [las2tif_folder.sh](https://github.com/openglobus/gdal-rio/blob/main/las2tif_folder.sh)
 
-Для работы скрипта необходимо установить opendronemap/odm. :Для этого выполните комманду `docker pull opendronemap/odm`.
+Для работы скрипта необходимо установить opendronemap/odm. Для этого выполните комманду `docker pull opendronemap/odm`.
 
 
 `./las2tif_folder.sh --folder <path> --resolution <resolution>`
@@ -92,14 +92,15 @@ OpenGlobus может отображать и работать с DSM и DEM р�
 
 **Где:**
 
-`--folder` ...
+`--folder` - путь к каталогу, где хранятся файлы облаков точек las или laz
 
-`--resolution` ...
+`--resolution` - разрешение файла geotiff
 
 
 **Пример:**
 
-`./las2tif_folder.sh --folder ~/terrain/lidar/src/ --resolution 0.5`
+1) Скачайте laz файлы и поместите в созданную папку `~/terrain/lidar/src`
+2) Из папки с репозиторием **gdal-rio** Выполните команду: `./las2tif_folder.sh --folder ~/terrain/lidar/src/ --resolution 0.5`
 
 
 
