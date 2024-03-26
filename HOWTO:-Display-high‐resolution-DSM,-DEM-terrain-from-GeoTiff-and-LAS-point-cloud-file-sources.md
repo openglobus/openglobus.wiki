@@ -101,7 +101,7 @@ _Данные были получены из открытого источник
 
 **Пример:**
 
-1) Скачайте laz файлы  [Nolan Creek LAZ files](https://drive.google.com/drive/folders/1-A8WSUWwMUAoqjtTN_e2BbKg1k6N-NLg?usp=sharing) и поместите в созданную папку `~/terrain/lidar/src`
+1) Скачайте laz файлы  [Nolan Creek LAZ files](https://drive.google.com/drive/folders/1-A8WSUWwMUAoqjtTN_e2BbKg1k6N-NLg?usp=sharing) (~2Tb) и поместите в созданную папку `~/terrain/lidar/src`
 2) Из папки с репозиторием **gdal-rio** Выполните команду: `./las2tif_folder.sh --folder ~/terrain/lidar/src/ --resolution 0.5`
 
 
