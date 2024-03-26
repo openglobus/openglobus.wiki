@@ -99,7 +99,7 @@ OpenGlobus может отображать и работать с DSM и DEM р�
 
 **Пример:**
 
-`./las2tif_folder.sh --folder /mnt/d/terrain/usa/chicago --resolution 0.25`
+`./las2tif_folder.sh --folder ~/terrain/lidar/src/ --resolution 0.5`
 
 
 
