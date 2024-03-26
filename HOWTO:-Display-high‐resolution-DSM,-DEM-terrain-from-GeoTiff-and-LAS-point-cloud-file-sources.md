@@ -49,7 +49,7 @@ OpenGlobus может отображать и работать с DSM и DEM р�
 `./tif2tiles.sh --mount ~/terrain/usgs --s_zip ~/terrain/usgs/src/usgs.zip --dest /dest --zoom 1-7`
 
 
-### Пример создание одного GeoTiff файла с рельефом из одного las файла облака точек [las2tif.sh](https://github.com/openglobus/gdal-rio/blob/main/las2tif.sh)
+### 4. Пример создание GeoTiff файла с рельефом из las файла облака точек [las2tif.sh](https://github.com/openglobus/gdal-rio/blob/main/las2tif.sh)
 
 Для работы скрипта необходимо установить opendronemap/odm. :Для этого выполните комманду `docker pull opendronemap/odm`.
 
@@ -64,7 +64,7 @@ OpenGlobus может отображать и работать с DSM и DEM р�
 
 
 
-### 4. Cоздания каталога с файлами рельефа GeoTiff из каталога с las файлами облаков точек [las2tif_folder.sh](https://github.com/openglobus/gdal-rio/blob/main/las2tif_folder.sh)
+### 5. Cоздание рельефа по из las файлов облаков точек [las2tif_folder.sh](https://github.com/openglobus/gdal-rio/blob/main/las2tif_folder.sh)
 
 Для работы скрипта необходимо установить opendronemap/odm. :Для этого выполните комманду `docker pull opendronemap/odm`.
 
@@ -78,19 +78,19 @@ OpenGlobus может отображать и работать с DSM и DEM р�
 
 
 
-### 5. Визуализация полученного рельефа
+### 6. Подключение и визуализация полученного рельефа
 
 Подключение к OpenGlobus при помощи провайдера рельефа MapboxTerrain
 
 ```
     var highResTerrain = new MapboxTerrain("MyTerrain", {
-        maxZoom: 19,
+        maxZoom: 17,
         url: "//localhost:8080/myterrain/{z}/{x}/{y}.png",
         gridSizeByZoom: [64, 32, 16, 8, 8, 8, 8, 16, 16, 16, 16, 16, 32, 32, 32, 64, 64, 64, 64, 32, 16, 8]
     });
 ```
 
-Готовые примеры:
+7. Готовые примеры
 
 https://sandbox.openglobus.org/examples/customHiresTerrain
 https://sandbox.openglobus.org/examples/elevationProfile
