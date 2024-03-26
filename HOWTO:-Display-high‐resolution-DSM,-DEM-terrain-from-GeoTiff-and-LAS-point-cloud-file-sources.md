@@ -32,7 +32,7 @@ OpenGlobus может отображать и работать с DSM и DEM р�
 Пример:
 1) Создадим папку `mkdir -p ~/terrain/usgs/src` и поместим в нее GeoTiff файлы с рельефом из каталога.
 2) Заходим в папку с **gdal-rio**, и выполняем скрипт
-`./tif2tiles.sh --mount ~/terrain/usgs --s_folder ./src --dest /dest --zoom 1-4 --src_epsg 26912`
+`./tif2tiles.sh --mount ~/terrain/usgs --s_folder ./src --dest /dest --zoom 1-7`
 
 
 ### 3. Cоздания тайлов с рельефом из zip архива c GeoTif файлами рельефов
