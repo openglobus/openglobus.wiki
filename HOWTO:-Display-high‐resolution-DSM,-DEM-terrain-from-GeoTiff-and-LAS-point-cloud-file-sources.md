@@ -57,7 +57,7 @@ OpenGlobus может отображать и работать с DSM и DEM р�
 
 ### 4. Пример создание GeoTiff файла с рельефом из las файла облака точек [las2tif.sh](https://github.com/openglobus/gdal-rio/blob/main/las2tif.sh)
 
-Для работы скрипта необходимо установить opendronemap/odm. :Для этого выполните комманду `docker pull opendronemap/odm`.
+Для работы скрипта необходимо установить **opendronemap/odm**. Для этого выполните комманду `docker pull opendronemap/odm`.
 
 
 `./las2tif.sh --mount <path> --filename <filename> --resolution <resolution>`
@@ -66,7 +66,9 @@ OpenGlobus может отображать и работать с DSM и DEM р�
 **Где:**
 
 `--mount` ...
+
 `--filename` ...
+
 `--resolution` ...
 
 
@@ -91,7 +93,9 @@ OpenGlobus может отображать и работать с DSM и DEM р�
 **Где:**
 
 `--folder` ...
+
 `--resolution` ...
+
 
 **Пример:**
 
