@@ -90,7 +90,7 @@ OpenGlobus может отображать и работать с DSM и DEM р�
     });
 ```
 
-7. Готовые примеры
+### 7. Готовые примеры
 
 https://sandbox.openglobus.org/examples/customHiresTerrain
 https://sandbox.openglobus.org/examples/elevationProfile
