@@ -87,7 +87,7 @@ _Данные были получены из открытого источник
 
 
 
-### 5. Cоздание рельефа по из las/laz файлов облаков точек [las2tif_folder.sh](https://github.com/openglobus/gdal-rio/blob/main/las2tif_folder.sh)
+### 5. Cоздание рельефа из las/laz файлов облаков точек [las2tif_folder.sh](https://github.com/openglobus/gdal-rio/blob/main/las2tif_folder.sh)
 
 Для работы скрипта необходимо установить opendronemap/odm. Для этого выполните комманду `docker pull opendronemap/odm`.
 
@@ -104,7 +104,7 @@ _Данные были получены из открытого источник
 
 **Пример:**
 
-1) Скачайте laz файлы  [Nolan Creek LAZ files](https://drive.google.com/drive/folders/1-A8WSUWwMUAoqjtTN_e2BbKg1k6N-NLg?usp=sharing) (~2Tb) и поместите в созданную папку `~/terrain/lidar/src`
+1) Скачайте laz файлы [Nolan Creek LAZ files](https://drive.google.com/drive/folders/1-A8WSUWwMUAoqjtTN_e2BbKg1k6N-NLg?usp=sharing) (~2Tb) и поместите в созданную папку `~/terrain/lidar/src`
 2) Из папки с репозиторием **gdal-rio** Выполните команду: `./las2tif_folder.sh --folder ~/terrain/lidar/src/ --resolution 0.5`.
 3) Псоле завершения выполнения команды, в папке **~/terrain/lidar/src/** появятся geotiff файлы. Можно выполнить команду `./tif2tiles.sh --mount ~/terrain/lidar --s_folder ./src --dest /dest --zoom 1-17`. После выполнения команды в папке `~/terrain/lidar/dest` появятся тайлы с высотами.
 
