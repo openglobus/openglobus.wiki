@@ -106,7 +106,7 @@ _Данные были получены из открытого источник
 
 1) Скачайте laz файлы  [Nolan Creek LAZ files](https://drive.google.com/drive/folders/1-A8WSUWwMUAoqjtTN_e2BbKg1k6N-NLg?usp=sharing) (~2Tb) и поместите в созданную папку `~/terrain/lidar/src`
 2) Из папки с репозиторием **gdal-rio** Выполните команду: `./las2tif_folder.sh --folder ~/terrain/lidar/src/ --resolution 0.5`.
-3) Псоле завершения выполнения команды, в папке src появятся geotiff файлы. Можно выполнить команду `./tif2tiles.sh --mount ~/terrain/lidar --s_folder ./src --dest /dest --zoom 1-17`. После выполнения команды в папке `~/terrain/lidar/dest` появятся тайлы с высотами.
+3) Псоле завершения выполнения команды, в папке **~/terrain/lidar/src/** появятся geotiff файлы. Можно выполнить команду `./tif2tiles.sh --mount ~/terrain/lidar --s_folder ./src --dest /dest --zoom 1-17`. После выполнения команды в папке `~/terrain/lidar/dest` появятся тайлы с высотами.
 
 
 
