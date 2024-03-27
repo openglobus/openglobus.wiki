@@ -114,6 +114,15 @@ _Данные были получены из открытого источник
 
 Подключение к OpenGlobus при помощи провайдера рельефа MapboxTerrain
 
+Основные параметры для провайдера рельефа:
+url
+maxNativeZoom
+maxZoom
+heightFactor
+gridSizeByZoom
+
+Более подробный список параметров провайдера с можно посмотреть здесь [EmptyTerrain](https://github.com/openglobus/openglobus/blob/aa10bfb5c389455446f1ca37fd084183abc7fc17/src/terrain/EmptyTerrain.ts) и [GlobusTerrain](https://github.com/openglobus/openglobus/blob/aa10bfb5c389455446f1ca37fd084183abc7fc17/src/terrain/GlobusTerrain.ts)
+
 ```
     var highResTerrain = new MapboxTerrain("MyTerrain", {
         maxZoom: 17,
