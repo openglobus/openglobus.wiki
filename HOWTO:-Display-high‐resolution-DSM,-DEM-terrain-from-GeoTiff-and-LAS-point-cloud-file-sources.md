@@ -68,7 +68,7 @@ las2tif.sh исользует [OpenDroneMap pc2dem.py](https://github.com/OpenDr
 
 **Где:**
 
-`--mount` - dicker mount folder
+`--mount` - docker mount folder
 
 `--filename` - input las/laz filename path relative to the mount folder
 
