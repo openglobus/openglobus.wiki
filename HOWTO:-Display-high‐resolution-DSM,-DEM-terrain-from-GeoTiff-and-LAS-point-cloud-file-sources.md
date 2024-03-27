@@ -127,7 +127,7 @@ _Данные были получены из открытого источник
 `gridSizeByZoom` -
 
 
-Полный список параметров провайдера рельефа с можно посмотреть здесь [EmptyTerrain](https://github.com/openglobus/openglobus/blob/aa10bfb5c389455446f1ca37fd084183abc7fc17/src/terrain/EmptyTerrain.ts) и [GlobusTerrain](https://github.com/openglobus/openglobus/blob/aa10bfb5c389455446f1ca37fd084183abc7fc17/src/terrain/GlobusTerrain.ts).
+Полный список параметров провайдера рельефа с можно посмотреть здесь: [EmptyTerrain](https://github.com/openglobus/openglobus/blob/aa10bfb5c389455446f1ca37fd084183abc7fc17/src/terrain/EmptyTerrain.ts) и [GlobusTerrain](https://github.com/openglobus/openglobus/blob/aa10bfb5c389455446f1ca37fd084183abc7fc17/src/terrain/GlobusTerrain.ts).
 
 ```
     var highResTerrain = new MapboxTerrain("MyTerrain", {
