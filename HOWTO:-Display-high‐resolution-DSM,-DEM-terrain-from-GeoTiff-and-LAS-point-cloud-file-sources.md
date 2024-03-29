@@ -6,14 +6,14 @@ OpenGlobus может отображать и работать с DSM и DEM р�
 
 Для подготовки тайлов с рельефом можно использовать набор инструментов из библиотеки [openglobus/gdal-rio](https://github.com/openglobus/gdal-rio). gdal-rio позволяет создавать тайлы с рельефом используя источник в виде одного zip файла c файлами geotif, каталога с файлами geotif, архива с облаками точек в файлах las, одного файла облака точек в формате las и каталога с облаками точек - las файлами. gdal-rio использует opendronemap/odm, rasterio, gdal и rgbify исптрументы и библиотеки.
 
-### 1. Подготовительный шаг
+# 1. Подготовительный шаг
 
 1. Установите docker.
 2. Склонируйте репозиторий https://github.com/openglobus/gdal-rio
 3. В папке репозитория выполните установку докер-образа `docker build -t gdal-rio .`
 4. Скачайте пример каталога с GeoTiff файлами рельефов [Скачать каталог с файлами](https://drive.google.com/file/d/13EaxGgp4gUT483KC8DEAHd17EsPL9gy7/view?usp=drive_link)
 
-### 2. Cоздания тайлов с рельефом из папки с GeoTiff фалами
+# 2. Cоздания тайлов с рельефом из папки с GeoTiff фалами
 
 Основной инструмент создания рельефа из файла GeoTiff [tif2tiles.sh](https://github.com/openglobus/gdal-rio/blob/main/tif2tiles.sh)
 
@@ -44,7 +44,7 @@ OpenGlobus может отображать и работать с DSM и DEM р�
 В результате будет создана папка **~/terrain/usgs/dest** в которой будут находиться тайлы с рельефом. Можно переходить к пункту 5 - Визуализация полученного рельефа. Если у вас задана специфическая проекция используйте в конце праметр --src_epsg, например `--src_epsg 21390`.
 
 
-### 3. Cоздания тайлов с рельефом из zip архива c GeoTif файлами рельефов
+# 3. Cоздания тайлов с рельефом из zip архива c GeoTif файлами рельефов
 
 Пути для выполнения скрипта для архива немного отличаются от того что мы делали в случае с папкой. Сперва архив распаковывается во временный каталог, который затем монтируется в докере и запусается основной скрипт. В результате выполнения скрипта будет создана папка **~/terrain/usgs/dest** (если она существует из предыдущего примера, удалите ее). 
 
@@ -56,7 +56,7 @@ OpenGlobus может отображать и работать с DSM и DEM р�
 `./tif2tiles.sh --mount ~/terrain/usgs --s_zip ~/terrain/usgs/src/usgs.zip --dest /dest --zoom 1-7`
 
 
-### 4. Пример создание GeoTiff файла с рельефом из las/laz файла облака точек [las2tif.sh](https://github.com/openglobus/gdal-rio/blob/main/las2tif.sh)
+# 4. Пример создание GeoTiff файла с рельефом из las/laz файла облака точек [las2tif.sh](https://github.com/openglobus/gdal-rio/blob/main/las2tif.sh)
 
 las2tif.sh исользует [OpenDroneMap pc2dem.py](https://github.com/OpenDroneMap/ODM/blob/master/contrib/pc2dem/README.md)
 
@@ -87,7 +87,7 @@ _Данные были получены из открытого источник
 
 
 
-### 5. Cоздание рельефа из las/laz файлов облаков точек [las2tif_folder.sh](https://github.com/openglobus/gdal-rio/blob/main/las2tif_folder.sh)
+# 5. Cоздание рельефа из las/laz файлов облаков точек [las2tif_folder.sh](https://github.com/openglobus/gdal-rio/blob/main/las2tif_folder.sh)
 
 Для работы скрипта необходимо установить opendronemap/odm. Для этого выполните комманду `docker pull opendronemap/odm`.
 
@@ -110,7 +110,7 @@ _Данные были получены из открытого источник
 
 
 
-### 6. Подключение и визуализация полученных тайлов рельефа
+# 6. Подключение и визуализация полученных тайлов рельефа
 
 Подключение к OpenGlobus при помощи провайдера рельефа MapboxTerrain
 
@@ -137,7 +137,7 @@ _Данные были получены из открытого источник
     });
 ```
 
-### 7. Готовые примеры
+# 7. Готовые примеры
 
 https://sandbox.openglobus.org/examples/customHiresTerrain
 
