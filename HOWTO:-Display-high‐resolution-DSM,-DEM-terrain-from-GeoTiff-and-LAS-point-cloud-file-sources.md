@@ -12,11 +12,13 @@ OpenGlobus может отображать и работать с DSM и DEM р�
 2. Склонируйте репозиторий https://github.com/openglobus/gdal-rio
 3. В папке репозитория выполните установку докер-образа `docker build -t gdal-rio .`
 
-# 2. Генерация тайлов из GeoTiff
+# 2. Генерация тайлов высот из GeoTiff
+
+Далее приведены два примера генерации тайлов высот из папки с набором GeoTiff файлов и архива с GeoTiff файлами.
 
 Для примеров из этого раздела скачайте каталог с GeoTiff файлами рельефа [Скачать каталог с GeoTiff файлами](https://drive.google.com/file/d/13EaxGgp4gUT483KC8DEAHd17EsPL9gy7/view?usp=drive_link)
 
-### 2.1. Cоздания тайлов с рельефом из папки с GeoTiff фалами
+### 2.1. Cоздания тайлов высот из папки с GeoTiff файлами
 
 Основной инструмент создания тайлов высот (или рельефа) из файла GeoTiff - [tif2tiles.sh](https://github.com/openglobus/gdal-rio/blob/main/tif2tiles.sh)
 
@@ -59,6 +61,8 @@ OpenGlobus может отображать и работать с DSM и DEM р�
 `./tif2tiles.sh --mount ~/terrain/usgs --s_zip ~/terrain/usgs/src/usgs.zip --dest /dest --zoom 1-7`
 
 # 3. Создание GeoTiff файла из las/laz обалака точек
+
+Далее приведены примеры созданая GeoTiff файлов с рельефом из las/laz файла облака точек, и каталога с las/laz файлами облаков точек, из которых можно генерировать тайла высот описанный в п.2.
 
 ### 3.1. Пример создание GeoTiff файла с рельефом из las/laz файла облака точек [las2tif.sh](https://github.com/openglobus/gdal-rio/blob/main/las2tif.sh)
 
