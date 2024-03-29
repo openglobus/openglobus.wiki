@@ -11,13 +11,14 @@ OpenGlobus может отображать и работать с DSM и DEM р�
 1. Установите docker.
 2. Склонируйте репозиторий https://github.com/openglobus/gdal-rio
 3. В папке репозитория выполните установку докер-образа `docker build -t gdal-rio .`
-4. Скачайте пример каталога с GeoTiff файлами рельефов [Скачать каталог с файлами](https://drive.google.com/file/d/13EaxGgp4gUT483KC8DEAHd17EsPL9gy7/view?usp=drive_link)
 
 # 2. Генерация тайлов из GeoTiff
 
+Для примеров из этого раздела скачайте каталог с GeoTiff файлами рельефа [Скачать каталог с файлами](https://drive.google.com/file/d/13EaxGgp4gUT483KC8DEAHd17EsPL9gy7/view?usp=drive_link)
+
 ### 2.1. Cоздания тайлов с рельефом из папки с GeoTiff фалами
 
-Основной инструмент создания рельефа из файла GeoTiff [tif2tiles.sh](https://github.com/openglobus/gdal-rio/blob/main/tif2tiles.sh)
+Основной инструмент создания тайлов высот (или рельефа) из файла GeoTiff - [tif2tiles.sh](https://github.com/openglobus/gdal-rio/blob/main/tif2tiles.sh)
 
 **ВНИМАНИЕ: Для большого колличества данных и высокого разрешения выполнение может занимать довольно продолжительное время! Поэтому рекомендую запускать выполнения скриптов в tmux или его аналогах.**
 
@@ -87,7 +88,6 @@ _Данные были получены из открытого источник
 3) Из папки с репозиторием **gdal-rio** Выполните команду: `./las2tif.sh --mount ~/terrain/lidar/src --filename SOCO_0025_297.laz --resolution 0.5`
 
 В результате работы скрипта, в каталоге `~/terrain/lidar/src` появится файл `SOCO_0025_297.laz.tif`.
-
 
 
 ### 3.2. Cоздание рельефа из las/laz файлов облаков точек [las2tif_folder.sh](https://github.com/openglobus/gdal-rio/blob/main/las2tif_folder.sh)
