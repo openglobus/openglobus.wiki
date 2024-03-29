@@ -1,4 +1,4 @@
-OpenGlobus может отображать и работать с DSM и DEM рельефом, формат тайлов, который был предложен и используется в Mapbox https://docs.mapbox.com/data/tilesets/reference/mapbox-terrain-rgb-v1/
+OpenGlobus может отображать и работать с DSM и DEM рельефом, формат тайлов, который был предложен и используется в Mapbox https://docs.mapbox.com/data/tilesets/reference/mapbox-terrain-rgb-v1/ и MapLibre.
 
 ![image](https://github.com/openglobus/openglobus/assets/5452251/1cec580c-c8e0-4413-bf79-4fe43c230389)
 
@@ -116,15 +116,15 @@ _Данные были получены из открытого источник
 
 Параметры для провайдера рельефа:
 
-`url` -
+`url` - Terrain source path url template.
 
-`maxNativeZoom` -
+`maxNativeZoom` - Maximal available terrain zoom level.
 
-`maxZoom` -
+`maxZoom` - Maximal visible zoom index when terrain handler works.
 
-`heightFactor` -
+`heightFactor` - Elevation height multiplier.
 
-`gridSizeByZoom` -
+`gridSizeByZoom` - Array of values, where each value corresponds to the size of a 3d elevation tile on the globe. Each value must be a power of two.
 
 
 Полный список параметров провайдера рельефа с можно посмотреть здесь: [EmptyTerrain](https://github.com/openglobus/openglobus/blob/aa10bfb5c389455446f1ca37fd084183abc7fc17/src/terrain/EmptyTerrain.ts) и [GlobusTerrain](https://github.com/openglobus/openglobus/blob/aa10bfb5c389455446f1ca37fd084183abc7fc17/src/terrain/GlobusTerrain.ts).
