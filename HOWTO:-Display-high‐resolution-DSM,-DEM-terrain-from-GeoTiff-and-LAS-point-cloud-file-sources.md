@@ -14,7 +14,7 @@ OpenGlobus может отображать и работать с DSM и DEM р�
 
 # 2. Генерация тайлов из GeoTiff
 
-Для примеров из этого раздела скачайте каталог с GeoTiff файлами рельефа [Скачать каталог с файлами](https://drive.google.com/file/d/13EaxGgp4gUT483KC8DEAHd17EsPL9gy7/view?usp=drive_link)
+Для примеров из этого раздела скачайте каталог с GeoTiff файлами рельефа [Скачать каталог с GeoTiff файлами](https://drive.google.com/file/d/13EaxGgp4gUT483KC8DEAHd17EsPL9gy7/view?usp=drive_link)
 
 ### 2.1. Cоздания тайлов с рельефом из папки с GeoTiff фалами
 
