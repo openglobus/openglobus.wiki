@@ -1,4 +1,4 @@
-OpenGlobus может отображать и работать с DSM и DEM рельефом, формат тайлов, который был предложен и используется в Mapbox https://docs.mapbox.com/data/tilesets/reference/mapbox-terrain-rgb-v1/ и MapLibre.
+OpenGlobus так-же позволяет отображать и работать с DSM и DEM рельефом, формат тайлов, который был предложен и используется в Mapbox https://docs.mapbox.com/data/tilesets/reference/mapbox-terrain-rgb-v1/ и MapLibre.
 
 _Elevation Source: SwissALTI3D@swisstopo, Satellite Imagery source: Microsoft Bing Maps_
 <img src="https://github.com/openglobus/openglobus/assets/5452251/16ab88e5-b8c4-4414-a75f-ccd02f2ec35f" width="800px"/>
