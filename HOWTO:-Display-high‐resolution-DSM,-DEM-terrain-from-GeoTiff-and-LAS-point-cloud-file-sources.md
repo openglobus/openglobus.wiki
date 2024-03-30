@@ -8,7 +8,7 @@ _Elevation Source: USGS 1 meter DEM - ZionNP 2016, Imagery Layer Source: OpenStr
 
 Для отображения рельефа, сперва необходимо создать каталог с тайлами высот. Базовым источником для создания тайлов высот является файл в формате GeoTiff с рельефом. Так-же, можно конвертировать облака точек в формате las/laz в geotiff при помощи opendronemap, и затем из полученных GeoTiff файлов cгенерировать тайлы высот для визуализации рельефа.
 
-![image](https://github.com/openglobus/openglobus/assets/5452251/1cec580c-c8e0-4413-bf79-4fe43c230389)
+<img src="https://github.com/openglobus/openglobus/assets/5452251/1cec580c-c8e0-4413-bf79-4fe43c230389" width="480px"/>
 
 Библиотеки [openglobus/gdal-rio](https://github.com/openglobus/gdal-rio) позволяет генерировать тайлы высот из множества GeoTiff файлов. Например, gdal-rio позволяет создавать тайлы высот используя источник в виде одного zip файла c файлами geotif, каталога с файлами geotif, архива с облаками точек в файлах las/laz, одного файла облака точек в формате las/laz и каталога из нескольких las/laz файлов. Библиотека gdal-rio использует инструменты: [opendronemap/odm](https://github.com/OpenDroneMap/ODM), [rasterio](https://github.com/rasterio/rasterio), [gdal](https://gdal.org/index.html) и [rgbify](https://github.com/mapbox/rio-rgbify).
 
