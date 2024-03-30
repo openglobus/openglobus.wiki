@@ -6,15 +6,15 @@ _Elevation Source: SwissALTI3D@swisstopo 0.3 meter DEM, Satellite Imagery source
 _Elevation Source: USGS National Map 3DEP 1 meter DEM - ZionNP 2016, Imagery Layer Source: OpenStreetMap_
 <img src="https://github.com/openglobus/openglobus/assets/5452251/58b85e80-7f06-473e-ae34-985ce60660a8" width="800px"/>
 
-Для отображения рельефа, сперва необходимо создать каталог с тайлами высот. Базовым источником для создания тайлов высот является файл в формате GeoTiff с рельефом. Так-же, можно конвертировать облака точек в формате las/laz в geotiff при помощи opendronemap, и затем из полученных GeoTiff файлов cгенерировать тайлы высот для визуализации рельефа.
+Для отображения рельефа, сперва необходимо создать каталог с тайлами высот. Базовым источником для создания тайлов высот является файл в формате GeoTiff с рельефом. Облака точек в формате las/laz сперва конвертируем в GeoTiff при помощи инструмента opendronemap/odm, и затем из полученных GeoTiff файлов создаем тайлы высот для визуализации рельефа.
 
 <img src="https://github.com/openglobus/openglobus/assets/5452251/1cec580c-c8e0-4413-bf79-4fe43c230389" width="480px"/>
 
-Библиотеки [openglobus/gdal-rio](https://github.com/openglobus/gdal-rio) позволяет генерировать тайлы высот из множества GeoTiff файлов. Например, gdal-rio позволяет создавать тайлы высот используя источник в виде одного zip файла c файлами geotif, каталога с файлами geotif, архива с облаками точек в файлах las/laz, одного файла облака точек в формате las/laz и каталога из нескольких las/laz файлов. Библиотека gdal-rio использует инструменты: [opendronemap/odm](https://github.com/OpenDroneMap/ODM), [rasterio](https://github.com/rasterio/rasterio), [gdal](https://gdal.org/index.html) и [rgbify](https://github.com/mapbox/rio-rgbify).
+Библиотека [openglobus/gdal-rio](https://github.com/openglobus/gdal-rio) позволяет генерировать тайлы высот из множества GeoTiff файлов. Например, gdal-rio позволяет создавать тайлы высот используя источник в виде одного zip архива c GeoTiff файлами, каталога с GeoTiff файлами, а так-же архива с облаками точек в файлах las/laz, одного файла облака точек в формате las/laz и каталога из нескольких las/laz файлов. Библиотека gdal-rio использует инструменты: [opendronemap/odm](https://github.com/OpenDroneMap/ODM), [rasterio](https://github.com/rasterio/rasterio), [gdal](https://gdal.org/index.html) и [rgbify](https://github.com/mapbox/rio-rgbify).
 
 # 1. Подготовительный шаг
 
-1. Установите docker.
+1. Установите docker
 2. Склонируйте репозиторий https://github.com/openglobus/gdal-rio
 3. В папке репозитория выполните установку докер-образа `docker build -t gdal-rio .`
 
