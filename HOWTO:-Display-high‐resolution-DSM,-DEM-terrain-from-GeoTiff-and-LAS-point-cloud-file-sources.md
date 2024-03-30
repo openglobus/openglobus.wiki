@@ -6,7 +6,7 @@ _Elevation Source: SwissALTI3D@swisstopo, Satellite Imagery source: Microsoft Bi
 _Elevation Source: USGS 1 meter DEM - ZionNP 2016, Imagery Layer Source: OpenStreetMap_
 <img src="https://github.com/openglobus/openglobus/assets/5452251/58b85e80-7f06-473e-ae34-985ce60660a8" width="800px"/>
 
-Для отображения рельефа, сперва необходимо создать каталог с тайлами рельефа. Базовым источником для создания тайлов высот является файл в формате GeoTiff с рельефом. Так-же, можно конвертировать облака точек в формате las/laz в geotiff при помощи opendronemap, и затем из полученных GeoTiff файлов cгенерировать тайлы высот для визуализации рельефа.
+Для отображения рельефа, сперва необходимо создать каталог с тайлами высот. Базовым источником для создания тайлов высот является файл в формате GeoTiff с рельефом. Так-же, можно конвертировать облака точек в формате las/laz в geotiff при помощи opendronemap, и затем из полученных GeoTiff файлов cгенерировать тайлы высот для визуализации рельефа.
 
 ![image](https://github.com/openglobus/openglobus/assets/5452251/1cec580c-c8e0-4413-bf79-4fe43c230389)
 
