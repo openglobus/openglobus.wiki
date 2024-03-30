@@ -1,8 +1,14 @@
 OpenGlobus может отображать и работать с DSM и DEM рельефом, формат тайлов, который был предложен и используется в Mapbox https://docs.mapbox.com/data/tilesets/reference/mapbox-terrain-rgb-v1/ и MapLibre.
 
-![image](https://github.com/openglobus/openglobus/assets/5452251/1cec580c-c8e0-4413-bf79-4fe43c230389)
+_Elevation Source: SwissALTI3D@swisstopo, Satellite Imagery source: Microsoft Bing Maps_
+<img src="https://github.com/openglobus/openglobus/assets/5452251/16ab88e5-b8c4-4414-a75f-ccd02f2ec35f" width="800px"/>
+
+_Elevation Source: USGS 1 meter DEM - ZionNP 2016, Imagery Layer Source: OpenStreetMap_
+<img src="https://github.com/openglobus/openglobus/assets/5452251/58b85e80-7f06-473e-ae34-985ce60660a8" width="800px"/>
 
 Для отображения рельефа, сперва необходимо создать каталог с тайлами рельефа. Базовым источником для создания тайлов высот является файл в формате GeoTiff с рельефом. Так-же, можно конвертировать облака точек в формате las/laz в geotiff при помощи opendronemap, и затем из полученных GeoTiff файлов cгенерировать тайлы высот для визуализации рельефа.
+
+![image](https://github.com/openglobus/openglobus/assets/5452251/1cec580c-c8e0-4413-bf79-4fe43c230389)
 
 Библиотеки [openglobus/gdal-rio](https://github.com/openglobus/gdal-rio) позволяет генерировать тайлы высот из множества GeoTiff файлов. Например, gdal-rio позволяет создавать тайлы высот используя источник в виде одного zip файла c файлами geotif, каталога с файлами geotif, архива с облаками точек в файлах las/laz, одного файла облака точек в формате las/laz и каталога из нескольких las/laz файлов. Библиотека gdal-rio использует инструменты: [opendronemap/odm](https://github.com/OpenDroneMap/ODM), [rasterio](https://github.com/rasterio/rasterio), [gdal](https://gdal.org/index.html) и [rgbify](https://github.com/mapbox/rio-rgbify).
 
@@ -144,7 +150,7 @@ _Данные были получены из открытого источник
     });
 ```
 
-### 4.1. Готовые примеры
+### 4.1. Примеры
 
 https://sandbox.openglobus.org/examples/customHiresTerrain
 
