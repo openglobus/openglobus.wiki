@@ -129,15 +129,15 @@ _Данные были получены из открытого источник
 
 Параметры для провайдера рельефа:
 
-`url` - Terrain source path url template.
+`url` - Terrain source path url template. <...>/{x}/{y}/{z}
 
 `maxNativeZoom` - Maximal available terrain zoom level.
 
 `maxZoom` - Maximal visible zoom index when terrain handler works.
 
-`heightFactor` - Elevation height multiplier.
+`heightFactor` - Elevation height multiplier. It can be used to convert feet to meters.
 
-`gridSizeByZoom` - Array of values, where each value corresponds to the size of a 3d elevation tile on the globe. Each value must be a power of two.
+`gridSizeByZoom` - Array of values, where each value corresponds to the size of a 3d elevation tile on the globe. Each value must be a power of two. Greater value is the better visual quality of the terrain.
 
 
 Полный список параметров провайдера рельефа с можно посмотреть здесь: [EmptyTerrain](https://github.com/openglobus/openglobus/blob/aa10bfb5c389455446f1ca37fd084183abc7fc17/src/terrain/EmptyTerrain.ts) и [GlobusTerrain](https://github.com/openglobus/openglobus/blob/aa10bfb5c389455446f1ca37fd084183abc7fc17/src/terrain/GlobusTerrain.ts).
