@@ -129,7 +129,7 @@ _Данные были получены из открытого источник
 
 Параметры для провайдера рельефа:
 
-`url` - Terrain source path url template. <...>/{x}/{y}/{z} See [HOWTO: using CanvasTiles layer for rendering heatmaps/Layer abstraction - XYZ](https://github.com/openglobus/openglobus/wiki/HOWTO:-using-CanvasTiles-layer-for-rendering-heatmaps#xyz)
+`url` - Terrain source path url template. `<...>{s}<...>/{x}/{y}/{z}` See [HOWTO: using CanvasTiles layer for rendering heatmaps/Layer abstraction - XYZ](https://github.com/openglobus/openglobus/wiki/HOWTO:-using-CanvasTiles-layer-for-rendering-heatmaps#xyz)
 
 `maxNativeZoom` - Maximal available terrain zoom level.
 
