@@ -22,49 +22,47 @@ The [openglobus/gdal-rio](https://github.com/openglobus/gdal-rio) library allows
 
 Below are two examples of generating terrain tiles from a folder with a set of GeoTiff files and an archive with GeoTiff files.
 
-Для примеров из этого раздела скачайте каталог с GeoTiff файлами рельефа [Скачать каталог с GeoTiff файлами](https://drive.google.com/file/d/13EaxGgp4gUT483KC8DEAHd17EsPL9gy7/view?usp=drive_link)
+For the examples in this section, download the catalog with the GeoTiff terrain files [Download catalog with GeoTiff files](https://drive.google.com/file/d/13EaxGgp4gUT483KC8DEAHd17EsPL9gy7/view?usp=drive_link)
 
-### 2.1. Cоздания тайлов высот из папки с GeoTiff файлами
+### 2.1. Creation of elevation tiles from the folder with GeoTiff files
 
-Основной инструмент создания тайлов высот (или рельефа) из файла GeoTiff - [tif2tiles.sh](https://github.com/openglobus/gdal-rio/blob/main/tif2tiles.sh)
+The basic tool for creating elevation (or terrain) tiles from GeoTiff file - [tif2tiles.sh](https://github.com/openglobus/gdal-rio/blob/main/tif2tiles.sh)
 
-**ВНИМАНИЕ: Для большого колличества данных и высокого разрешения выполнение может занимать довольно продолжительное время! Поэтому рекомендую запускать выполнения скриптов в tmux или его аналогах.**
+**WARNING: For large amounts of data and high resolution, execution can take quite a long time! Therefore, I recommend running scripts in tmux or its analogs.**
 
 `./tif2tiles.sh --mount <path> --s_folder | --s_zip <path> --dest <path> --zoom <min-max> [--src_epsg <epsg>]`
 
 
-**Где:**
+**Where:**
 
-`--mount` - это путь к папке, которая будет примонтирована к докеру, в качестве корневого каталога. Относительно нее указывается источник с geotiff фалами в параметре `--s_folder` и `--dest`. С той разницей, что в параметре `--dest` нужно указывать абсолютный путь, т.к. он используеся в докере примонтированной папки.
+`--mount` - is the path to the folder that will be mounted to docker as the root directory. Regarding it the source with GeoTIFF files is specified in the parameter `--s_folder` и `--dest`. The difference is that you need to specify the absolute path in the `--dest` parameter since it is used in the docker of the mounted folder.
 
-`--s_zip` | `--s_folder` - это путь к источникам данных, где s_zip означает что источником является архив с фалами geotiff, а s_folder папка с geotif файлами.
+`--s_zip` | `--s_folder` - is the path to the data sources, where **s_zip** means that the source is the archive with GeoTiff files, and **s_folder** is the folder with GeoTiff files.
 
-`--dest` - это папка назначения, куда будут выводиться полученные тайлы с рельефом.
+`--dest` - is the destination folder where the received terrain tiles will be output.
 
-`--zoom `- минимальный - максимальный уровень зума, напрмиер `--zoom 1-15`.
+`--zoom `- minimum - maximum zoom level, e.g. `--zoom 1-15`.
 
-[`--src_epsg`] - Опционально можно использовать этот параметр, если у вас специфическая проекция. Например если gdal не понимает исходную проекциюи и не может созать тайлы в проекции EPSG:3857, либо делает это не в том месте на глобусе. Можно указать в этом параметре специфическую исходную проекцию geotif, например `--src_epsg 21390`
-
-
-**Пример:**
-
-1) Создадим папку `mkdir -p ~/terrain/usgs/src` и поместим в нее GeoTiff файлы с рельефом из каталога.
-2) Заходим в папку с **gdal-rio**, и выполняем скрипт
-`./tif2tiles.sh --mount ~/terrain/usgs --s_folder ./src --dest /dest --zoom 1-17`
-
-В результате будет создана папка **~/terrain/usgs/dest** в которой будут находиться тайлы с рельефом. Можно переходить к пункту 5 - Визуализация полученного рельефа. Если у вас задана специфическая проекция используйте в конце праметр --src_epsg, например `--src_epsg 21390`.
+[`--src_epsg`] - Optionally you can use this parameter if you have a specific projection. For example, if gdal doesn't understand the original projection and can't create tiles in the EPSG:3857 projection, or does it in the wrong place on the globe, You can specify a specific GeoTiff source projection in this parameter, for example `--src_epsg 21390`
 
 
-### 2.2. Cоздания тайлов с рельефом из zip архива c GeoTif файлами рельефов
+**Example:**
 
-Пути для выполнения скрипта для архива немного отличаются от того что мы делали в случае с папкой. Сперва архив распаковывается во временный каталог, который затем монтируется в докере и запусается основной скрипт. В результате выполнения скрипта будет создана папка **~/terrain/usgs/dest** (если она существует из предыдущего примера, удалите ее). 
+1) Create folder `mkdir -p ~/terrain/usgs/src` and put GeoTiff files with terrain heights from the catalog into it.
+2) Go to the **gdal-rio** folder, and run the command: `./tif2tiles.sh --mount ~/terrain/usgs --s_folder ./src --dest /dest --zoom 1-17`
+
+As a result, a folder **~/terrain/usgs/dest** will be created in which the terrain tiles will be located. You can proceed to point 5 - Visualization of the obtained relief. If you have a specific projection, use the `--src_epsg` parameter at the end, for example `--src_epsg 21390`.
 
 
-**Пример:**
+### 2.2. Creation of terrain tiles from a zip archive with GeoTif terrain files
 
-1) Поместим архив usgs.zip с GeoTif файлами в папку `~/terrain/usgs/src`
-2) Заходим в папку с **gdal-rio**, и выполняем скрипт
-`./tif2tiles.sh --mount ~/terrain/usgs --s_zip ~/terrain/usgs/src/usgs.zip --dest /dest --zoom 1-7`
+The paths for executing the script for the archive are slightly different from what we did in the case of the folder. First, the archive is unpacked into a temporary directory, which is then mounted in the docker and the main script is run. The script will create a folder **~/terrain/usgs/dest** (if it exists from the previous example, delete it).
+
+
+**Example:**
+
+1) Put the usgs.zip archive with GeoTiff files in the `~/terrain/usgs/src` folder
+2) Go to the **gdal-rio** folder, and run the command: `./tif2tiles.sh --mount ~/terrain/usgs --s_zip ~/terrain/usgs/src/usgs.zip --dest /dest --zoom 1-7`
 
 # 3. Создание GeoTiff файла из las/laz обалака точек
 
