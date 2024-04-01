@@ -1,4 +1,4 @@
-OpenGlobus так-же позволяет отображать и работать с DSM и DEM рельефом, формат тайлов, который был предложен и используется в Mapbox https://docs.mapbox.com/data/tilesets/reference/mapbox-terrain-rgb-v1/ и MapLibre.
+OpenGlobus allows to display and work with DSM and DEM terrain, a tile format that was proposed and used in Mapbox https://docs.mapbox.com/data/tilesets/reference/mapbox-terrain-rgb-v1/ и MapLibre.
 
 _Elevation Source: SwissALTI3D@swisstopo 0.3 meter DEM, Satellite Imagery source: Microsoft Bing Maps_
 <img src="https://github.com/openglobus/openglobus/assets/5452251/16ab88e5-b8c4-4414-a75f-ccd02f2ec35f" width="800px"/>
@@ -6,21 +6,21 @@ _Elevation Source: SwissALTI3D@swisstopo 0.3 meter DEM, Satellite Imagery source
 _Elevation Source: USGS National Map 3DEP 1 meter DEM - ZionNP 2016, Imagery Layer Source: OpenStreetMap_
 <img src="https://github.com/openglobus/openglobus/assets/5452251/58b85e80-7f06-473e-ae34-985ce60660a8" width="800px"/>
 
-Для отображения рельефа, сперва необходимо создать каталог с тайлами высот. Базовым источником для создания тайлов высот является файл в формате GeoTiff с рельефом. Облака точек в формате las/laz сперва конвертируем в GeoTiff при помощи инструмента opendronemap/odm, и затем из полученных GeoTiff файлов создаем тайлы высот для визуализации рельефа.
+To display the terrain, first, it is necessary to create a folder with elevation tiles. The basic source for creating elevation tiles is a GeoTiff file with height data. First convert point clouds in las/laz format to GeoTiff using opendronemap/odm tool, and then from the resulting GeoTiff files create elevation tiles for terrain visualization.
 
 <img src="https://github.com/openglobus/openglobus/assets/5452251/1cec580c-c8e0-4413-bf79-4fe43c230389" width="480px"/>
 
-Библиотека [openglobus/gdal-rio](https://github.com/openglobus/gdal-rio) позволяет генерировать тайлы высот из множества GeoTiff файлов. Например, gdal-rio позволяет создавать тайлы высот используя источник в виде одного zip архива c GeoTiff файлами, каталога с GeoTiff файлами, а так-же архива с облаками точек в файлах las/laz, одного файла облака точек в формате las/laz и каталога из нескольких las/laz файлов. Библиотека gdal-rio использует инструменты: [opendronemap/odm](https://github.com/OpenDroneMap/ODM), [rasterio](https://github.com/rasterio/rasterio), [gdal](https://gdal.org/index.html) и [rgbify](https://github.com/mapbox/rio-rgbify).
+The [openglobus/gdal-rio](https://github.com/openglobus/gdal-rio) library allows you to generate elevation tiles from multiple GeoTiff files. For example, gdal-rio allows you to create terrain tiles using a single zip archive with GeoTiff files, a catalog of GeoTiff files, an archive of point clouds in las/laz files, a single point cloud file in las/laz format, and a catalog of multiple las/laz files as a source. The gdal-rio library uses tools: [opendronemap/odm](https://github.com/OpenDroneMap/ODM), [rasterio](https://github.com/rasterio/rasterio), [gdal](https://gdal.org/index.html) и [rgbify](https://github.com/mapbox/rio-rgbify).
 
-# 1. Подготовительный шаг
+# 1. Preparation step
 
-1. Установите docker
-2. Склонируйте репозиторий https://github.com/openglobus/gdal-rio
-3. В папке репозитория выполните установку докер-образа `docker build -t gdal-rio .`
+1. Install docker
+2. Clone repository https://github.com/openglobus/gdal-rio
+3. In the repository folder, make the installation of the docker image: `docker build -t gdal-rio .`
 
-# 2. Генерация тайлов высот из GeoTiff
+# 2. Generation elevation tiles from GeoTiff
 
-Далее приведены два примера генерации тайлов высот из папки с набором GeoTiff файлов и архива с GeoTiff файлами.
+Below are two examples of generating terrain tiles from a folder with a set of GeoTiff files and an archive with GeoTiff files.
 
 Для примеров из этого раздела скачайте каталог с GeoTiff файлами рельефа [Скачать каталог с GeoTiff файлами](https://drive.google.com/file/d/13EaxGgp4gUT483KC8DEAHd17EsPL9gy7/view?usp=drive_link)
 
