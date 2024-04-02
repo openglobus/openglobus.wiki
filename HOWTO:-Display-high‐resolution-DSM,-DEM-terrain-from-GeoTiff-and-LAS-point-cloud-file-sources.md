@@ -157,6 +157,23 @@ A full list of terrain provider parameters here: [EmptyTerrain](https://github.c
     });
 ```
 
+Use it in Globus constructor,
+
+```
+let globus = new Globe({
+    ...
+    terrain: highResTerrain,
+    ...
+});
+```
+
+or Planet.setTerrain method:
+
+```
+globus.planet.setTerrain(highResTerrain);
+```
+
+
 For LAS/LAZ example use `heightFactor: 1 / 3.28` feet t meters correction.
 
 ### 4.1. Examples
