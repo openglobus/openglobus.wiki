@@ -126,7 +126,7 @@ For the script to work it is necessary to install opendronemap/odm. To do this, 
 **Result:**
 
 <img src="https://github.com/openglobus/openglobus/assets/5452251/37798021-b179-4be9-b545-ee4bb38a1139" width="420px"/>
-<img src="https://github.com/openglobus/openglobus/assets/5452251/fe91405b-3269-4ec2-a2d1-ff91dcbf5b0b" width="420px"/>
+<img src="https://github.com/openglobus/openglobus/assets/5452251/fe91405b-3269-4ec2-a2d1-ff91dcbf5b0b" width="480px"/>
 
 
 
