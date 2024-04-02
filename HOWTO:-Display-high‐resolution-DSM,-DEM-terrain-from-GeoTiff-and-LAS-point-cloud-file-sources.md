@@ -55,7 +55,7 @@ The basic tool for creating elevation (or terrain) tiles from GeoTiff file - [ti
 1) Create folder `mkdir -p ~/terrain/usgs/src` and put GeoTiff files with terrain heights from the catalog into it.
 2) Go to the **gdal-rio** folder, and run the command: `./tif2tiles.sh --mount ~/terrain/usgs --s_folder ./src --dest /dest --zoom 1-17`
 
-As a result, a folder **~/terrain/usgs/dest** will be created in which the terrain tiles will be located. You can proceed to point 5 - Visualization of the obtained relief. If you have a specific projection, use the `--s_epsg` parameter at the end, for example `--s_epsg 21390`.
+As a result, a folder **~/terrain/usgs/dest** will be created in which the terrain tiles will be located. You can proceed to section 4 - Connection and visualization of the terrain tiles. If you have a specific projection, use the `--s_epsg` parameter at the end, for example `--s_epsg 21390`.
 
 
 ### 2.2. Creating terrain tiles from a zip archive with GeoTif terrain files
