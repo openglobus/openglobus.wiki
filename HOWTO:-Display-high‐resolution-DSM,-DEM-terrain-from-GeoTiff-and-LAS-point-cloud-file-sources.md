@@ -91,7 +91,7 @@ For the script to work it is necessary to install **opendronemap/odm**. To do th
 
 **Example:**
 
-_The data was obtained from: Sonoma Veg Map - https://sonomavegmap.org/_
+_The example data was obtained from: Sonoma Veg Map - https://sonomavegmap.org/_
 
 1) Create folder `mkdir -p ~/terrain/lidar/src`.
 2) Download file [SOCO_0025_297.laz](https://drive.google.com/file/d/13Wvy7a72Pgor0NJ53FLz2zhM2SSrORPw/view?usp=sharing) and put it in the folder `~/terrain/lidar/src`
