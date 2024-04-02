@@ -18,6 +18,8 @@ The [openglobus/gdal-rio](https://github.com/openglobus/gdal-rio) library allows
 2. Clone repository https://github.com/openglobus/gdal-rio
 3. In the repository folder, make the installation of the docker image: `docker build -t gdal-rio .`
 
+Optionally: run `./install.sh` from the repository folder.
+
 # 2. Generation elevation tiles from GeoTiff
 
 Below are two examples of generating terrain tiles from a folder with a set of GeoTiff files and an archive with GeoTiff files.
@@ -119,7 +121,7 @@ _Данные были получены из открытого источник
 2) Из папки с репозиторием **gdal-rio** Выполните команду: `./las2tif_folder.sh --folder ~/terrain/lidar/src/ --resolution 0.5`.
 3) Псоле завершения выполнения команды, в папке **~/terrain/lidar/src/** появятся geotiff файлы. Можно выполнить команду `./tif2tiles.sh --mount ~/terrain/lidar --s_folder ./src --dest /dest --zoom 1-17 --s_epsg 8715`. После выполнения команды в папке `~/terrain/lidar/dest` появятся тайлы с высотами.
 
-**ATTENTION: В данном примере необходимо указать --s_epsg 8715**
+**ATTENTION:** _In this case, you have to enter_ `--s_epsg 8715`_, which is NAD83/California zone 2(ftUS) + NAD88 height (ftUS)_
 
 
 
