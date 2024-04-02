@@ -123,6 +123,12 @@ For the script to work it is necessary to install opendronemap/odm. To do this, 
 
 **ATTENTION:** _In this case, you have to enter_ `--s_epsg 8715`_, which is NAD83/California zone 2(ftUS) + NAD88 height (ftUS)_
 
+**Result:**
+
+<img src="https://github.com/openglobus/openglobus/assets/5452251/37798021-b179-4be9-b545-ee4bb38a1139" width="458px"/>
+<img src="https://github.com/openglobus/openglobus/assets/5452251/fe91405b-3269-4ec2-a2d1-ff91dcbf5b0b" width="580px"/>
+
+
 
 
 # 4. Connection and visualization of the received terrain tiles
