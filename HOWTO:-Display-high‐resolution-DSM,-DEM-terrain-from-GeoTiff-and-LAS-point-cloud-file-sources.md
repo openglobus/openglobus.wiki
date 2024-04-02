@@ -129,7 +129,7 @@ For the script to work it is necessary to install opendronemap/odm. To do this, 
 
 
 
-# 4. Connection and visualization of the received terrain tiles
+# 4. Connection and visualization of the terrain tiles
 
 Connecting elevation tiles to OpenGlobus using a terrain provider **MapboxTerrain**
 
