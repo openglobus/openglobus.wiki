@@ -1,5 +1,7 @@
 OpenGlobus allows to display and work with DSM and DEM terrain, a tile format that was proposed and used in Mapbox https://docs.mapbox.com/data/tilesets/reference/mapbox-terrain-rgb-v1/ и MapLibre.
 
+This manual describes the process of working with 3D terrain in openglobus using gdal-rio library based on gdal, rasterio and opendronemap. This library allows automation of the processing of GeoTIFF elevation files and LAS/LAZ point cloud files and their visualization on a 3D map. These tools are free and provide high accuracy in 3D terrain processing and visualization.
+
 _Elevation Source: SwissALTI3D@swisstopo 0.3 meter DEM, Satellite Imagery source: Microsoft Bing Maps_
 <img src="https://github.com/openglobus/openglobus/assets/5452251/16ab88e5-b8c4-4414-a75f-ccd02f2ec35f" width="800px"/>
 
