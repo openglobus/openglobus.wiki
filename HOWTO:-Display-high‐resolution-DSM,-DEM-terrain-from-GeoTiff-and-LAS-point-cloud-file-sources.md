@@ -26,7 +26,7 @@ Below are two examples of generating terrain tiles from a folder with a set of G
 
 For the examples in this section, download the catalog with the GeoTiff terrain files [Download catalog with GeoTiff files](https://drive.google.com/file/d/13EaxGgp4gUT483KC8DEAHd17EsPL9gy7/view?usp=drive_link)
 
-### 2.1. Creation of elevation tiles from the folder with GeoTiff files
+### 2.1. Creating of elevation tiles from the folder with GeoTiff files
 
 The basic tool for creating elevation (or terrain) tiles from GeoTiff file - [tif2tiles.sh](https://github.com/openglobus/gdal-rio/blob/main/tif2tiles.sh)
 
@@ -56,7 +56,7 @@ The basic tool for creating elevation (or terrain) tiles from GeoTiff file - [ti
 As a result, a folder **~/terrain/usgs/dest** will be created in which the terrain tiles will be located. You can proceed to point 5 - Visualization of the obtained relief. If you have a specific projection, use the `--s_epsg` parameter at the end, for example `--s_epsg 21390`.
 
 
-### 2.2. Creation of terrain tiles from a zip archive with GeoTif terrain files
+### 2.2. Creating terrain tiles from a zip archive with GeoTif terrain files
 
 The paths for executing the script for the archive are slightly different from what we did in the case of the folder. First, the archive is unpacked into a temporary directory, which is then mounted in the docker and the main script is run. The script will create a folder **~/terrain/usgs/dest** (if it exists from the previous example, delete it).
 
@@ -66,21 +66,21 @@ The paths for executing the script for the archive are slightly different from w
 1) Put the usgs.zip archive with GeoTiff files in the `~/terrain/usgs/src` folder
 2) Go to the **gdal-rio** folder, and run the command: `./tif2tiles.sh --mount ~/terrain/usgs --s_zip ~/terrain/usgs/src/usgs.zip --dest /dest --zoom 1-7`
 
-# 3. Создание GeoTiff файла из las/laz обалака точек
+# 3. Creating a GeoTiff file from las/laz point clouds
 
-Далее приведены примеры созданая GeoTiff файлов с рельефом из las/laz файла облака точек, и каталога с las/laz файлами облаков точек, из которых можно генерировать тайла высот описанный в п.2.
+This section provides examples of how to create GeoTiff terrain files from a las/laz point cloud file, as well as a catalog of las/laz point cloud files from which to generate the terrain tiles described in section 2.
 
-### 3.1. Пример создание GeoTiff файла с рельефом из las/laz файла облака точек [las2tif.sh](https://github.com/openglobus/gdal-rio/blob/main/las2tif.sh)
+### 3.1. Example of creating GeoTiff file with relief from las/laz point cloud file [las2tif.sh](https://github.com/openglobus/gdal-rio/blob/main/las2tif.sh)
 
-las2tif.sh исользует [OpenDroneMap pc2dem.py](https://github.com/OpenDroneMap/ODM/blob/master/contrib/pc2dem/README.md)
+las2tif.sh uses [OpenDroneMap pc2dem.py](https://github.com/OpenDroneMap/ODM/blob/master/contrib/pc2dem/README.md)
 
-Для работы скрипта необходимо установить **opendronemap/odm**. Для этого выполните комманду `docker pull opendronemap/odm`.
+For the script to work it is necessary to install **opendronemap/odm**. To do this, execute the command `docker pull opendronemap/odm`.
 
 
 `./las2tif.sh --mount <path> --filename <filename> --resolution <resolution>`
 
 
-**Где:**
+**Where:**
 
 `--mount` - docker mount folder
 
@@ -89,33 +89,33 @@ las2tif.sh исользует [OpenDroneMap pc2dem.py](https://github.com/OpenDr
 `--resolution` - resolution in m/px. Default: 0.05
 
 
-**Пример:**
+**Example:**
 
-_Данные были получены из открытого источника Sonoma Veg Map - https://sonomavegmap.org/_
+_The data was obtained from: Sonoma Veg Map - https://sonomavegmap.org/_
 
-1) Создадим папку `mkdir -p ~/terrain/lidar/src`.
-2) Cкачайте файл [SOCO_0025_297.laz](https://drive.google.com/file/d/13Wvy7a72Pgor0NJ53FLz2zhM2SSrORPw/view?usp=sharing) и поместите в папку `~/terrain/lidar/src`
-3) Из папки с репозиторием **gdal-rio** Выполните команду: `./las2tif.sh --mount ~/terrain/lidar/src --filename SOCO_0025_297.laz --resolution 0.5`
+1) Create folder `mkdir -p ~/terrain/lidar/src`.
+2) Download file [SOCO_0025_297.laz](https://drive.google.com/file/d/13Wvy7a72Pgor0NJ53FLz2zhM2SSrORPw/view?usp=sharing) and put it in the folder `~/terrain/lidar/src`
+3) In the repo folder **gdal-rio** run the command: `./las2tif.sh --mount ~/terrain/lidar/src --filename SOCO_0025_297.laz --resolution 0.5`
 
-В результате работы скрипта, в каталоге `~/terrain/lidar/src` появится файл `SOCO_0025_297.laz.tif`.
+As a result of the script execution, the file `SOCO_0025_297.laz.tif` will appear in the directory `~/terrain/lidar/src`.
 
 
-### 3.2. Cоздание рельефа из las/laz файлов облаков точек [las2tif_folder.sh](https://github.com/openglobus/gdal-rio/blob/main/las2tif_folder.sh)
+### 3.2. Creating relief from las/laz folder of point cloud files [las2tif_folder.sh](https://github.com/openglobus/gdal-rio/blob/main/las2tif_folder.sh)
 
-Для работы скрипта необходимо установить opendronemap/odm. Для этого выполните комманду `docker pull opendronemap/odm`.
+For the script to work it is necessary to install opendronemap/odm. To do this, execute the command `docker pull opendronemap/odm`.
 
 
 `./las2tif_folder.sh --folder <path> --resolution <resolution>`
 
 
-**Где:**
+**Where:**
 
-`--folder` - путь к каталогу, где хранятся файлы облаков точек las или laz
+`--folder` - path to the directory where the las or laz point cloud files are stored
 
 `--resolution` - resolution in m/px. Default: 0.05
 
 
-**Пример:**
+**Example:**
 
 1) Скачайте laz файлы [Nolan Creek LAZ files](https://drive.google.com/drive/folders/1-A8WSUWwMUAoqjtTN_e2BbKg1k6N-NLg?usp=sharing) (~2Tb) и поместите в созданную папку `~/terrain/lidar/src`
 2) Из папки с репозиторием **gdal-rio** Выполните команду: `./las2tif_folder.sh --folder ~/terrain/lidar/src/ --resolution 0.5`.
