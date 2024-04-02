@@ -117,19 +117,19 @@ For the script to work it is necessary to install opendronemap/odm. To do this, 
 
 **Example:**
 
-1) Скачайте laz файлы [Nolan Creek LAZ files](https://drive.google.com/drive/folders/1-A8WSUWwMUAoqjtTN_e2BbKg1k6N-NLg?usp=sharing) (~2Tb) и поместите в созданную папку `~/terrain/lidar/src`
-2) Из папки с репозиторием **gdal-rio** Выполните команду: `./las2tif_folder.sh --folder ~/terrain/lidar/src/ --resolution 0.5`.
-3) Псоле завершения выполнения команды, в папке **~/terrain/lidar/src/** появятся geotiff файлы. Можно выполнить команду `./tif2tiles.sh --mount ~/terrain/lidar --s_folder ./src --dest /dest --zoom 1-17 --s_epsg 8715`. После выполнения команды в папке `~/terrain/lidar/dest` появятся тайлы с высотами.
+1) Download laz files [Nolan Creek LAZ files](https://drive.google.com/drive/folders/1-A8WSUWwMUAoqjtTN_e2BbKg1k6N-NLg?usp=sharing) (~2Tb) and put in the folder `~/terrain/lidar/src`
+2) From the **gdal-rio** repository folder, run the command: `./las2tif_folder.sh --folder ~/terrain/lidar/src/ --resolution 0.5`.
+3) After the command has been completed, GeoTIFF files will appear in the **~/terrain/lidar/src/** folder. Run the command `./tif2tiles.sh --mount ~/terrain/lidar --s_folder ./src --dest /dest --zoom 1-17 --s_epsg 8715`. After executing the command, height tiles will appear in the `~/terrain/lidar/dest` folder.
 
 **ATTENTION:** _In this case, you have to enter_ `--s_epsg 8715`_, which is NAD83/California zone 2(ftUS) + NAD88 height (ftUS)_
 
 
 
-# 4. Подключение и визуализация полученных тайлов рельефа
+# 4. Connection and visualization of the received terrain tiles
 
-Подключение тайлов высот к OpenGlobus при помощи провайдера рельефа **MapboxTerrain**
+Connecting elevation tiles to OpenGlobus using a terrain provider **MapboxTerrain**
 
-Параметры для провайдера рельефа:
+Parameters for terrain provider:
 
 `url` - Terrain source path url template. `...{s}.../{x}/{y}/{z}...` See [HOWTO: using CanvasTiles layer for rendering heatmaps/Layer abstraction - XYZ](https://github.com/openglobus/openglobus/wiki/HOWTO:-using-CanvasTiles-layer-for-rendering-heatmaps#xyz)
 
@@ -142,7 +142,7 @@ For the script to work it is necessary to install opendronemap/odm. To do this, 
 `gridSizeByZoom` - Array of values, where each value corresponds to the size of a 3d elevation tile on the globe. Each value must be a power of two. Greater value is the better visual quality of the terrain.
 
 
-Полный список параметров провайдера рельефа с можно посмотреть здесь: [EmptyTerrain](https://github.com/openglobus/openglobus/blob/aa10bfb5c389455446f1ca37fd084183abc7fc17/src/terrain/EmptyTerrain.ts) и [GlobusTerrain](https://github.com/openglobus/openglobus/blob/aa10bfb5c389455446f1ca37fd084183abc7fc17/src/terrain/GlobusTerrain.ts).
+A full list of terrain provider parameters here: [EmptyTerrain](https://github.com/openglobus/openglobus/blob/aa10bfb5c389455446f1ca37fd084183abc7fc17/src/terrain/EmptyTerrain.ts) и [GlobusTerrain](https://github.com/openglobus/openglobus/blob/aa10bfb5c389455446f1ca37fd084183abc7fc17/src/terrain/GlobusTerrain.ts).
 
 ```
     var highResTerrain = new MapboxTerrain("MyTerrain", {
@@ -155,7 +155,7 @@ For the script to work it is necessary to install opendronemap/odm. To do this, 
 
 For LAS/LAZ example use `heightFactor: 1 / 3.28` feet t meters correction.
 
-### 4.1. Примеры
+### 4.1. Examples
 
 https://sandbox.openglobus.org/examples/customHiresTerrain
 
