@@ -148,9 +148,12 @@ For the script to work it is necessary to install opendronemap/odm. To do this, 
     var highResTerrain = new MapboxTerrain("MyTerrain", {
         maxZoom: 17,
         url: "//localhost:8080/myterrain/{z}/{x}/{y}.png",
-        gridSizeByZoom: [64, 32, 16, 8, 8, 8, 8, 16, 16, 16, 16, 16, 32, 32, 32, 64, 64, 64, 64, 32, 16, 8]
+        gridSizeByZoom: [64, 32, 16, 8, 8, 8, 8, 16, 16, 16, 16, 16, 32, 32, 32, 64, 64, 64, 64, 32, 16, 8],
+        heightFactor: 1 / 3.28
     });
 ```
+
+For LAS/LAZ example use `heightFactor: 1 / 3.28` feet t meters correction.
 
 ### 4.1. Примеры
 
