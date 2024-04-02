@@ -161,6 +161,11 @@ For LAS/LAZ example use `heightFactor: 1 / 3.28` feet t meters correction.
 
 ### 4.1. Examples
 
+Terrain from the first example:
 https://sandbox.openglobus.org/examples/customHiresTerrain
 
+Swisstopo Terrain from the first picture:
 https://sandbox.openglobus.org/examples/elevationProfile
+
+Check your geoid model:
+https://sandbox.openglobus.org/examples/geoidModel
