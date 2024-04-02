@@ -30,7 +30,7 @@ The basic tool for creating elevation (or terrain) tiles from GeoTiff file - [ti
 
 **WARNING: For large amounts of data and high resolution, execution can take quite a long time! Therefore, I recommend running scripts in tmux or its analogs.**
 
-`./tif2tiles.sh --mount <path> --s_folder | --s_zip <path> --dest <path> --zoom <min-max> [--src_epsg <epsg>]`
+`./tif2tiles.sh --mount <path> --s_folder | --s_zip <path> --dest <path> --zoom <min-max> [--s_epsg <epsg>]`
 
 
 **Where:**
@@ -43,7 +43,7 @@ The basic tool for creating elevation (or terrain) tiles from GeoTiff file - [ti
 
 `--zoom `- minimum - maximum zoom level, e.g. `--zoom 1-15`.
 
-[`--src_epsg`] - Optionally you can use this parameter if you have a specific projection. For example, if gdal doesn't understand the original projection and can't create tiles in the EPSG:3857 projection, or does it in the wrong place on the globe, You can specify a specific GeoTiff source projection in this parameter, for example `--src_epsg 21390`
+[`--s_epsg`] - Optionally you can use this parameter if you have a specific projection. For example, if gdal doesn't understand the original projection and can't create tiles in the EPSG:3857 projection, or does it in the wrong place on the globe, You can specify a specific GeoTiff source projection in this parameter, for example `--s_epsg 21390`
 
 
 **Example:**
@@ -51,7 +51,7 @@ The basic tool for creating elevation (or terrain) tiles from GeoTiff file - [ti
 1) Create folder `mkdir -p ~/terrain/usgs/src` and put GeoTiff files with terrain heights from the catalog into it.
 2) Go to the **gdal-rio** folder, and run the command: `./tif2tiles.sh --mount ~/terrain/usgs --s_folder ./src --dest /dest --zoom 1-17`
 
-As a result, a folder **~/terrain/usgs/dest** will be created in which the terrain tiles will be located. You can proceed to point 5 - Visualization of the obtained relief. If you have a specific projection, use the `--src_epsg` parameter at the end, for example `--src_epsg 21390`.
+As a result, a folder **~/terrain/usgs/dest** will be created in which the terrain tiles will be located. You can proceed to point 5 - Visualization of the obtained relief. If you have a specific projection, use the `--s_epsg` parameter at the end, for example `--s_epsg 21390`.
 
 
 ### 2.2. Creation of terrain tiles from a zip archive with GeoTif terrain files
@@ -117,9 +117,9 @@ _Данные были получены из открытого источник
 
 1) Скачайте laz файлы [Nolan Creek LAZ files](https://drive.google.com/drive/folders/1-A8WSUWwMUAoqjtTN_e2BbKg1k6N-NLg?usp=sharing) (~2Tb) и поместите в созданную папку `~/terrain/lidar/src`
 2) Из папки с репозиторием **gdal-rio** Выполните команду: `./las2tif_folder.sh --folder ~/terrain/lidar/src/ --resolution 0.5`.
-3) Псоле завершения выполнения команды, в папке **~/terrain/lidar/src/** появятся geotiff файлы. Можно выполнить команду `./tif2tiles.sh --mount ~/terrain/lidar --s_folder ./src --dest /dest --zoom 1-17 --src_epsg 8715`. После выполнения команды в папке `~/terrain/lidar/dest` появятся тайлы с высотами.
+3) Псоле завершения выполнения команды, в папке **~/terrain/lidar/src/** появятся geotiff файлы. Можно выполнить команду `./tif2tiles.sh --mount ~/terrain/lidar --s_folder ./src --dest /dest --zoom 1-17 --s_epsg 8715`. После выполнения команды в папке `~/terrain/lidar/dest` появятся тайлы с высотами.
 
-В данном примере необходимо указать --src_epsg 8715
+**ATTENTION: В данном примере необходимо указать --s_epsg 8715**
 
 
 
