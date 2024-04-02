@@ -88,7 +88,7 @@ Tile segment has bounds(in openglobus it names as extent) - central area extent 
 For instance, you need to get to the coordinates of the pixel inside 256x256 image size, it's simple if know geodetic bounds coordinates of the tile. You can easily get segment tile coordinates with `material.segment.getExtent()` function. For the central area you will get Web Mercator bounds coordinates, now it is easy to get the center point coordinate and find its image coordinates, doesn't it?:) The same way you could get bounds for pole areas, they are in degrees longitude-latitude coordinates. You could check if the material belongs to the pole area with `material.segment.isPole` property.
 
 Example:
-http://openglobus.org/examples/canvasTiles/canvasTiles.html
+https://sandbox.openglobus.org/examples/canvasTiles
 
 Live project:
 https://www.msn.com/en-us/weather/maps?type=temperature&3d=1
