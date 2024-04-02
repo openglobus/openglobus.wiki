@@ -157,7 +157,7 @@ A full list of terrain provider parameters here: [EmptyTerrain](https://github.c
     });
 ```
 
-Use it in Globus constructor,
+Use it in Globe constructor,
 
 ```
 let globus = new Globe({
