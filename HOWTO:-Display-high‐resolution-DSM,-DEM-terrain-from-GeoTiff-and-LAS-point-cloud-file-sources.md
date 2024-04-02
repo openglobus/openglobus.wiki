@@ -119,7 +119,7 @@ For the script to work it is necessary to install opendronemap/odm. To do this, 
 
 **Example:**
 
-1) Download laz files [Nolan Creek LAZ files](https://drive.google.com/drive/folders/1-A8WSUWwMUAoqjtTN_e2BbKg1k6N-NLg?usp=sharing) (~2Tb) and put in the folder `~/terrain/lidar/src`
+1) Download laz files [Nolan Creek LAZ files](https://drive.google.com/drive/folders/1-A8WSUWwMUAoqjtTN_e2BbKg1k6N-NLg?usp=sharing) and put in the folder `~/terrain/lidar/src`
 2) From the **gdal-rio** repository folder, run the command: `./las2tif_folder.sh --folder ~/terrain/lidar/src/ --resolution 0.5`.
 3) After the command has been completed, GeoTIFF files will appear in the **~/terrain/lidar/src/** folder. Run the command `./tif2tiles.sh --mount ~/terrain/lidar --s_folder ./src --dest /dest --zoom 1-17 --s_epsg 8715`. After executing the command, height tiles will appear in the `~/terrain/lidar/dest` folder.
 
