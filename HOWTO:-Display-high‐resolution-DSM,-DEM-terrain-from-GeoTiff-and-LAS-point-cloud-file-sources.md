@@ -12,7 +12,7 @@ To display the terrain, first, it is necessary to create a folder with elevation
 
 <img src="https://github.com/openglobus/openglobus/assets/5452251/1cec580c-c8e0-4413-bf79-4fe43c230389" width="480px"/>
 
-The [openglobus/gdal-rio](https://github.com/openglobus/gdal-rio) library allows you to generate elevation tiles from multiple GeoTiff files. For example, gdal-rio allows you to create terrain tiles using a single zip archive with GeoTiff files, a catalog of GeoTiff files, an archive of point clouds in las/laz files, a single point cloud file in las/laz format, and a catalog of multiple las/laz files as a source. The gdal-rio library uses tools: [opendronemap/odm](https://github.com/OpenDroneMap/ODM), [rasterio](https://github.com/rasterio/rasterio), [gdal](https://gdal.org/index.html) и [rgbify](https://github.com/mapbox/rio-rgbify).
+The [openglobus/gdal-rio](https://github.com/openglobus/gdal-rio) library allows you to generate elevation tiles from multiple GeoTiff files. For example, gdal-rio allows you to create terrain tiles using a single zip archive with GeoTiff files, a catalog of GeoTiff files, an archive of point clouds in las/laz files, a single point cloud file in las/laz format, and a catalog of multiple las/laz files as a source. The gdal-rio library uses tools: [opendronemap/odm](https://github.com/OpenDroneMap/ODM), [rasterio](https://github.com/rasterio/rasterio), [gdal](https://gdal.org/index.html) and [rgbify](https://github.com/mapbox/rio-rgbify).
 
 # 1. Preparation step
 
@@ -39,7 +39,7 @@ The basic tool for creating elevation (or terrain) tiles from GeoTiff file - [ti
 
 **Where:**
 
-`--mount` - is the path to the folder that will be mounted to docker as the root directory. Regarding it the source with GeoTIFF files is specified in the parameter `--s_folder` и `--dest`. The difference is that you need to specify the absolute path in the `--dest` parameter since it is used in the docker of the mounted folder.
+`--mount` - is the path to the folder that will be mounted to docker as the root directory. Regarding it the source with GeoTIFF files is specified in the parameter `--s_folder` and `--dest`. The difference is that you need to specify the absolute path in the `--dest` parameter since it is used in the docker of the mounted folder.
 
 `--s_zip` | `--s_folder` - is the path to the data sources, where **s_zip** means that the source is the archive with GeoTiff files, and **s_folder** is the folder with GeoTiff files.
 
@@ -148,7 +148,7 @@ Parameters for terrain provider:
 `gridSizeByZoom` - Array of values, where each value corresponds to the size of a 3d elevation tile on the globe. Each value must be a power of two. Greater value is the better visual quality of the terrain.
 
 
-A full list of terrain provider parameters here: [EmptyTerrain](https://github.com/openglobus/openglobus/blob/aa10bfb5c389455446f1ca37fd084183abc7fc17/src/terrain/EmptyTerrain.ts) и [GlobusTerrain](https://github.com/openglobus/openglobus/blob/aa10bfb5c389455446f1ca37fd084183abc7fc17/src/terrain/GlobusTerrain.ts).
+A full list of terrain provider parameters here: [EmptyTerrain](https://github.com/openglobus/openglobus/blob/aa10bfb5c389455446f1ca37fd084183abc7fc17/src/terrain/EmptyTerrain.ts) and [GlobusTerrain](https://github.com/openglobus/openglobus/blob/aa10bfb5c389455446f1ca37fd084183abc7fc17/src/terrain/GlobusTerrain.ts).
 
 ```
     var highResTerrain = new MapboxTerrain("MyTerrain", {
