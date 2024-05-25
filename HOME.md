@@ -1,1 +1,1 @@
-todo
+Howdy, stranger! This is Hauser. If things have gone wrong, I'm talking to myself and you don't have a wet towel around your head. Now, whatever your name is, get ready for the big surprise. You are not you, you're me.
