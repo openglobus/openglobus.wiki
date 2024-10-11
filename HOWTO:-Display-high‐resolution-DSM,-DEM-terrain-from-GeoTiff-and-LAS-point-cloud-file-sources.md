@@ -119,7 +119,7 @@ For the script to work it is necessary to install opendronemap/odm. To do this, 
 
 1) Download laz files [Nolan Creek LAZ files](https://drive.google.com/drive/folders/1-A8WSUWwMUAoqjtTN_e2BbKg1k6N-NLg?usp=sharing) and put in the folder `~/terrain/lidar/src`
 2) From the **gdal-rio** repository folder, run the command: `./las2tif_folder.sh --folder ~/terrain/lidar/src/ --resolution 0.5`.
-3) After the command has been completed, GeoTIFF files will appear in the **~/terrain/lidar/src/** folder. Run the command `./tif2tiles.sh --mount ~/terrain/lidar --s_folder ./src --dest /dest --zoom 1-17 --s_epsg 8715`. After executing the command, height tiles will appear in the `~/terrain/lidar/dest` folder.
+3) After the command has been completed, GeoTIFF files will appear in the **~/terrain/lidar/src/** folder. Run the command `./tif2tiles.sh --s_folder ~/terrain/lidar/src --dest ~/terrain/lidar/dest --zoom 1-17 --s_epsg 8715`. After executing the command, height tiles will appear in the `~/terrain/lidar/dest` folder.
 
 **ATTENTION:** _In this case, you have to enter_ `--s_epsg 8715`_, which is NAD83/California zone 2(ftUS) + NAD88 height (ftUS)_
 
@@ -131,7 +131,7 @@ For the script to work it is necessary to install opendronemap/odm. To do this, 
 
 # 4. Connection and visualization of the terrain tiles
 
-Connecting elevation tiles to OpenGlobus using a terrain provider **MapboxTerrain**
+Connecting elevation tiles to OpenGlobus using a terrain provider **RgbTerrain**
 
 Parameters for terrain provider:
 
@@ -149,7 +149,7 @@ Parameters for terrain provider:
 A full list of terrain provider parameters here: [EmptyTerrain](https://github.com/openglobus/openglobus/blob/aa10bfb5c389455446f1ca37fd084183abc7fc17/src/terrain/EmptyTerrain.ts) and [GlobusTerrain](https://github.com/openglobus/openglobus/blob/aa10bfb5c389455446f1ca37fd084183abc7fc17/src/terrain/GlobusTerrain.ts).
 
 ```
-    var highResTerrain = new MapboxTerrain("MyTerrain", {
+    var highResTerrain = new RgbTerrain("MyTerrain", {
         maxZoom: 17,
         url: "//localhost:8080/myterrain/{z}/{x}/{y}.png",
         gridSizeByZoom: [64, 32, 16, 8, 8, 8, 8, 16, 16, 16, 16, 16, 32, 32, 32, 64, 64, 64, 64, 32, 16, 8],
