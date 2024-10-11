@@ -34,12 +34,10 @@ The basic tool for creating elevation (or terrain) tiles from GeoTiff file - [ti
 
 **WARNING: For large amounts of data and high resolution, execution can take quite a long time! Therefore, I recommend running scripts in tmux or its analogs.**
 
-`./tif2tiles.sh --mount <path> --s_folder | --s_zip <path> --dest <path> --zoom <min-max> [--s_epsg <epsg>]`
+`./tif2tiles.sh --s_folder | --s_zip <path> --dest <path> --zoom <min-max> [--s_epsg <epsg>]`
 
 
 **Where:**
-
-`--mount` - is the path to the folder that will be mounted to docker as the root directory. Regarding it the source with GeoTIFF files is specified in the parameter `--s_folder` and `--dest`. The difference is that you need to specify the absolute path in the `--dest` parameter since it is used in the docker of the mounted folder.
 
 `--s_zip` | `--s_folder` - is the path to the data sources, where **s_zip** means that the source is the archive with GeoTiff files, and **s_folder** is the folder with GeoTiff files.
 
@@ -53,7 +51,7 @@ The basic tool for creating elevation (or terrain) tiles from GeoTiff file - [ti
 **Example:**
 
 1) Create folder `mkdir -p ~/terrain/usgs/src` and put GeoTiff files with terrain heights from the catalog into it.
-2) Go to the **gdal-rio** folder, and run the command: `./tif2tiles.sh --mount ~/terrain/usgs --s_folder ./src --dest /dest --zoom 1-17`
+2) Go to the **gdal-rio** folder, and run the command: `./tif2tiles.sh --s_folder ~/terrain/usgs/src --dest ~/terrain/usgs/dest --zoom 1-17`
 
 As a result, a folder **~/terrain/usgs/dest** will be created in which the terrain tiles will be located. You can proceed to section 4 - Connection and visualization of the terrain tiles. If you have a specific projection, use the `--s_epsg` parameter at the end, for example `--s_epsg 21390`.
 
@@ -66,7 +64,7 @@ The paths for executing the script for the archive are slightly different from w
 **Example:**
 
 1) Put the usgs.zip archive with GeoTiff files in the `~/terrain/usgs/src` folder
-2) Go to the **gdal-rio** folder, and run the command: `./tif2tiles.sh --mount ~/terrain/usgs --s_zip ~/terrain/usgs/src/usgs.zip --dest /dest --zoom 1-7`
+2) Go to the **gdal-rio** folder, and run the command: `./tif2tiles.sh --s_zip ~/terrain/usgs/src/usgs.zip --dest ~/terrain/usgs/dest --zoom 1-7`
 
 # 3. Creating a GeoTiff file from las/laz point clouds
 
