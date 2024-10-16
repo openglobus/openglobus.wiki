@@ -178,7 +178,7 @@ For LAS/LAZ example use `heightFactor: 1 / 3.28` feet t meters correction.
 
 ### 4.1. Examples
 
-Terrain from the first example:
+Terrain from the first example (tile source is broken now, check the next example):
 https://sandbox.openglobus.org/examples/customHiresTerrain
 
 Swisstopo Terrain from the first picture:
