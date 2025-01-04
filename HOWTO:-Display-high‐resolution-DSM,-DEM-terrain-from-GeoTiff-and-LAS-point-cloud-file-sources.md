@@ -26,7 +26,7 @@ Optionally: run `./install.sh` from the repository folder.
 
 Below are two examples of generating terrain tiles from a folder with a set of GeoTiff files and an archive with GeoTiff files.
 
-For the examples in this section, download the catalog with the GeoTiff terrain files [Download catalog with GeoTiff files](https://drive.google.com/file/d/13EaxGgp4gUT483KC8DEAHd17EsPL9gy7/view?usp=drive_link)
+For the examples in this section, download the catalog with the GeoTiff terrain files [Download catalog with GeoTiff files](https://drive.google.com/drive/folders/1cYlZ0OkWsikXy0Nj5zebKeGOVGO52wvq?usp=drive_link)
 
 ### 2.1. Creating of elevation tiles from the folder with GeoTiff files
 
