@@ -124,4 +124,4 @@ The label on the map will then be displayed with the specified font. You can add
 
 Using fonts without a map
 OpenGlobus fonts can be used without a map. Example:
-[https://sandbox.openglobus.org/examples/fonts](https://sandbox.openglobus.org/examples/fonts). Use W,S,A,D to fly around.
+[https://sandbox.openglobus.org/examples/fonts](https://sandbox.openglobus.org/examples/fonts). Use W,S,A,D and arrow keys to fly around.
