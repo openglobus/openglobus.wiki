@@ -1,10 +1,8 @@
-# Использование шрифтов в OpenGlobus
+## Displaying text labels
 
-## Отображение текстовых меток
+To display a text label on the map in OpenGlobus, you need to create a vector layer and add an entity `Entity` to it, in the properties of which you specify the parameters `label` and coordinates on the map.
 
-Чтобы отобразить текстовую метку на карте в OpenGlobus, необходимо создать векторный слой и добавить в него сущность (`Entity`), в свойствах которой указать параметры `label` и координаты на карте.
-
-### Пример
+### Example
 
 ```javascript
 let label = new Entity({
@@ -23,16 +21,16 @@ let towns = new Vector("Towns", {
     entities: [label]	
 });
 
-// Или добавление через метод
+// Or adding it via the method
 towns.add(label);
 
-// Или замена всех существующих сущностей новой
+// Or replacing all existing entities with a new one
 towns.setEntities([label]);
 ```
 
-## Настройка шрифта
+## Font customization
 
-По умолчанию метки отображаются со шрифтом Arial, если в свойстве label не указано поле face. Чтобы использовать другой шрифт, задайте его название, например:
+By default, labels are displayed with the `Arial` font unless the face field is specified in the label property. To use a different font, specify its name, for example `Karla-Medium`:
 
 ```javascript
 let label = new Entity({
@@ -49,7 +47,7 @@ let label = new Entity({
 });
 ```
 
-Чтобы шрифт заработал, необходимо указать путь к файлам шрифтов через параметр fontsSrc в настройках Globe:
+In order for the font to work, you must specify the path to the font files via the `fontsSrc` parameter in Globe's settings:
 
 ```javascript
 let globe = new Globe({
@@ -58,54 +56,54 @@ let globe = new Globe({
 });
 ```
 
-Пример использования с указанным шрифтом:
+Example:
 
 (https://sandbox.openglobus.org/examples/moon/moon.html)(https://sandbox.openglobus.org/examples/moon/moon.html).
 
-В этом примере шрифт находится по пути: https://sandbox.openglobus.org/examples/moon/fonts/.
+In this example, the font is located at: `https://sandbox.openglobus.org/examples/moon/fonts/`.
 
-## Как устроен шрифт в OpenGlobus
+## How the font is organized in OpenGlobus
 
-Шрифт в OpenGlobus состоит из двух основных файлов:
+The font in OpenGlobus consists of two main files:
 
-* JSON-файл: содержит описание свойств шрифта (смещения, текстурные координаты символов).
-* PNG-файл: текстурный атлас символов.
+* `JSON`-file: contains description of font properties (offsets, texture coordinates of characters).
+* `PNG`-file: texture atlas of characters.
 
-Пример атласа текстуры:
+Font atlas texture example:
 
 ![image](https://github.com/user-attachments/assets/1086555d-c9b5-47dd-95b7-b382985d3e29)
 
-Для более глубокого понимания технологии можно ознакомиться с [этой статьей](https://levelup.gitconnected.com/msdf-font-rendering-in-webgl-91ce192d2bec).
+For a more in-depth understanding of the technology, you can read [this article](https://levelup.gitconnected.com/msdf-font-rendering-in-webgl-91ce192d2bec).
 
-## Создание шрифтов для OpenGlobus
+## Creating fonts for OpenGlobus
 
-Выберите интересующий вас шрифт в формате TTF, например, на [Google Fonts](https://fonts.google.com/), и скачайте его.
-Файл с символами (латинский алфавит и специальные символы) уже доступен в репозитории OpenGlobus — [charset.txt](https://github.com/openglobus/openglobus/blob/master/bmfont/charset.txt). Если вам нужен другой набор символов, создайте свой файл.
-Сгенерируйте шрифт с помощью утилиты [msdf-bmfont-xml](https://github.com/soimy/msdf-bmfont-xml).
+Select the font you are interested in in TTF format, for example at [Google Fonts](https://fonts.google.com/), and download it.
+The symbol file (Latin alphabet and special characters) is already available in the OpenGlobus repository — [charset.txt](https://github.com/openglobus/openglobus/blob/master/bmfont/charset.txt). If you need a different character set, create your own file.
+Generate the font using the program [msdf-bmfont-xml](https://github.com/soimy/msdf-bmfont-xml) using bmfont command line.
 
-## Генерация шрифта
+## Font generation
 
-В репозитории OpenGlobus в папке **/bmfont** есть скрипты для Windows (bmfont.cmd) и Linux (bmfont.sh).
+The OpenGlobus repository has scripts for Windows (bmfont.cmd) and Linux (bmfont.sh) in the **/bmfont** folder.
 
-Пример команды для генерации:
+Example of a command to generate run the command from the `./bmfont` folder:
 
 ```
 .\bmfont.cmd .\Karla-Medium.ttf .\temp
 ```
 
-После выполнения в указанной папке `temp ` появятся файлы:
+Once executed, files will appear in the specified `temp` folder:
 
-* **Karla-Medium.png** — текстурный атлас символов,
-* **Karla-Medium.json** — описание шрифта.
+* **Karla-Medium.png** — Font atlas texure,
+* **Karla-Medium.json** — Font glyphs description.
 
-Переместите их в папку с вашими шрифтами и укажите путь в параметре `fontsSrc` при инициализации `Globe`.
+Move them to your fonts folder and specify the path in the `fontsSrc` parameter when initializing `Globe`.
 
-## Пример с добавлением шрифта
-
+```javascript
 let globe = new Globe({
     ...
     fontsSrc: "./fonts",
 });
+```
 
 ```javascript
 let label = new Entity({
@@ -122,8 +120,8 @@ let label = new Entity({
 });
 ```
 
-После этого метка на карте будет отображаться с указанным шрифтом. Аналогично можно добавлять другие шрифты, как в [примере с Луной](https://sandbox.openglobus.org/examples/moon/moon.html).
+The label on the map will then be displayed with the specified font. You can add other fonts in the same way, as in [Moon example].(https://sandbox.openglobus.org/examples/moon/moon.html).
 
-Использование шрифтов без карты
-Шрифты OpenGlobus можно использовать и без карты. Пример:
+Using fonts without a map
+OpenGlobus fonts can be used without a map. Example:
 [https://sandbox.openglobus.org/examples/fonts](https://sandbox.openglobus.org/examples/fonts).
