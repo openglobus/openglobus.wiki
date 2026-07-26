@@ -111,4 +111,4 @@ If OpenGlobus is useful to you, consider [starring the repository](https://githu
 
 ---
 
-**OpenGlobus — precision at all scales.**
+**OpenGlobus. Precision at all scales.**
