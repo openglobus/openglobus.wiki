@@ -1,127 +1,333 @@
-## Displaying text labels
+# HOWTO: Use labels and fonts
 
-To display a text label on the map in OpenGlobus, you need to create a vector layer and add an entity `Entity` to it, in the properties of which you specify the parameters `label` and coordinates on the map.
+### EXAMPLES
+* [https://sandbox.openglobus.org/examples/fonts](https://sandbox.openglobus.org/examples/fonts)
+* [https://sandbox.openglobus.org/examples/moon](https://sandbox.openglobus.org/examples/moon)
+* [https://sandbox.openglobus.org/examples/mars](https://sandbox.openglobus.org/examples/mars)
 
-### Example
+
+***
+
+
+OpenGlobus renders labels as screen-space text attached to entities. Fonts are rendered from MTSDF texture atlases, which keep text sharp at different sizes and provide high-quality outlines.
+
+A font is loaded automatically when a label using its `face` is added to the scene.
+
+## Displaying a text label
+
+Create an `Entity` with a `label` and add it to a `Vector` layer:
 
 ```javascript
-let label = new Entity({
-    lonlat: [2.2192664, 46.7237036],
+import { Entity, Globe, Vector } from "@openglobus/og";
+
+const franceLabel = new Entity({
+    lonlat: [2.2192664, 46.7237036, 0],
     label: {
         text: "France",
+        face: "Roboto-Regular",
         size: 28,
-        outline: 0.17,
-        outlineColor: "rgba(0,0,0,0.12)",
-        color: "rgba(255,255,255,0.88)",
+        color: "rgba(255, 255, 255, 0.95)",
+        outline: 2,
+        outlineColor: "rgba(0, 0, 0, 0.7)",
         align: "center"
     }
 });
 
-let towns = new Vector("Towns", {
-    entities: [label]	
+const labelsLayer = new Vector("Labels", {
+    entities: [franceLabel]
 });
 
-// Or adding it via the method
-towns.add(label);
-
-// Or replacing all existing entities with a new one
-towns.setEntities([label]);
+const globe = new Globe({
+    target: "globus",
+    fontsSrc: "/fonts",
+    layers: [labelsLayer]
+});
 ```
 
-## Font customization
-
-By default, labels are displayed with the `Arial` font unless the face field is specified in the label property. To use a different font, specify its name, for example `Karla-Medium`:
+Entities can also be added after creating the layer:
 
 ```javascript
-let label = new Entity({
-    lonlat: [2.2192664, 46.7237036],
-    label: {
-        text: "France",
-        size: 28,
-        face: "Karla-Medium",
-        outline: 0.17,
-        outlineColor: "rgba(0,0,0,0.12)",
-        color: "rgba(255,255,255,0.88)",
-        align: "center"
-    }
-});
+labelsLayer.add(franceLabel);
 ```
 
-In order for the font to work, you must specify the path to the font files via the `fontsSrc` parameter in Globe's settings:
+Or all existing entities can be replaced:
 
 ```javascript
-let globe = new Globe({
-    ...
-    fontsSrc: "./fonts",
-});
+labelsLayer.setEntities([franceLabel]);
 ```
 
-Example:
+## Label options
 
-(https://sandbox.openglobus.org/examples/moon/moon.html)(https://sandbox.openglobus.org/examples/moon/moon.html).
+The most commonly used label options are:
 
-In this example, the font is located at: `https://sandbox.openglobus.org/examples/moon/fonts/`.
+| Option | Description | Default |
+|---|---|---|
+| `text` | Text displayed by the label | `""` |
+| `face` | Font atlas name without the file extension | `"arial"` |
+| `size` | Font size in pixels | `24` |
+| `color` | Text color | White |
+| `opacity` | Label opacity | `1` |
+| `outline` | Outline width in pixels; `0` disables it | `0` |
+| `outlineColor` | Outline color | Black |
+| `align` | Horizontal alignment: `"left"`, `"center"` or `"right"` | `"left"` |
+| `letterSpacing` | Additional spacing between characters | `0` |
+| `isRTL` | Enables right-to-left text direction | `false` |
+| `offset` | Screen-space offset from the entity position | `[0, 0]` |
+| `rotation` | Screen-space rotation angle | `0` |
 
-## How the font is organized in OpenGlobus
+The label inherits several common billboard properties, including `visibility`, `offset`, `rotation`, `alignedAxis` and distance-based scaling.
 
-The font in OpenGlobus consists of two main files:
+## Font directory
 
-* `JSON`-file: contains description of font properties (offsets, texture coordinates of characters).
-* `PNG`-file: texture atlas of characters.
-
-Font atlas texture example:
-
-![image](https://github.com/user-attachments/assets/1086555d-c9b5-47dd-95b7-b382985d3e29)
-
-For a more in-depth understanding of the technology, you can read [this article](https://levelup.gitconnected.com/msdf-font-rendering-in-webgl-91ce192d2bec).
-
-## Creating fonts for OpenGlobus
-
-Select the font you are interested in in TTF format, for example at [Google Fonts](https://fonts.google.com/), and download it.
-The symbol file (Latin alphabet and special characters) is already available in the OpenGlobus repository — [charset.txt](https://github.com/openglobus/openglobus/blob/master/bmfont/charset.txt). If you need a different character set, create your own file.
-Generate the font using the program [msdf-bmfont-xml](https://github.com/soimy/msdf-bmfont-xml) using bmfont command line.
-
-## Font generation
-
-The OpenGlobus repository has scripts for Windows (bmfont.cmd) and Linux (bmfont.sh) in the **/bmfont** folder.
-
-Example of a command to generate run the command from the `./bmfont` folder:
-
-```
-.\bmfont.cmd .\Karla-Medium.ttf .\temp
-```
-
-Once executed, files will appear in the specified `temp` folder:
-
-* **Karla-Medium.png** — Font atlas texure,
-* **Karla-Medium.json** — Font glyphs description.
-
-Move them to your fonts folder and specify the path in the `fontsSrc` parameter when initializing `Globe`.
+The `fontsSrc` option specifies the directory from which OpenGlobus loads font atlases:
 
 ```javascript
-let globe = new Globe({
-    ...
-    fontsSrc: "./fonts",
+const globe = new Globe({
+    target: "globus",
+    fontsSrc: "/fonts"
 });
 ```
+
+For a label with:
 
 ```javascript
-let label = new Entity({
-    lonlat: [2.2192664, 46.7237036],
-    label: {
-        text: "France",
-        size: 28,
-        face: "Karla-Medium",
-        outline: 0.17,
-        outlineColor: "rgba(0,0,0,0.12)",
-        color: "rgba(255,255,255,0.88)",
-        align: "center"
-    }
-});
+face: "Roboto-Regular"
 ```
 
-The label on the map will then be displayed with the specified font. You can add other fonts in the same way, as in [Moon example].(https://sandbox.openglobus.org/examples/moon/moon.html).
+OpenGlobus loads:
 
-Using fonts without a map
-OpenGlobus fonts can be used without a map. Example:
-[https://sandbox.openglobus.org/examples/fonts](https://sandbox.openglobus.org/examples/fonts). Use W,S,A,D and arrow keys to fly around.
+```text
+/fonts/Roboto-Regular.json
+/fonts/Roboto-Regular.png
+```
+
+Font loading is lazy: the files are requested only after a label using that font is added to the scene.
+
+The value of `face` must match the filenames exactly, including letter case on case-sensitive servers.
+
+## Fonts included with OpenGlobus
+
+The OpenGlobus repository currently contains the following generated fonts:
+
+- `arial`
+- `Roboto-Regular`
+- `Karla-Bold`
+- `Karla-Italic`
+- `Karla-Light`
+- `Karla-Medium`
+- `Ephesis-Regular`
+
+Their generated atlas files are located in:
+
+```text
+res/fonts/
+```
+
+The npm package also contains the generated resources under:
+
+```text
+node_modules/@openglobus/og/lib/res/fonts/
+```
+
+Copy the required font files into a directory served by your application—for example, `public/fonts`—and set:
+
+```javascript
+fontsSrc: "/fonts"
+```
+
+Only the generated `.json` and `.png` files are required at runtime. The original `.ttf` file is not loaded by the browser.
+
+## Changing a label at runtime
+
+Label properties can be changed without recreating the entity:
+
+```javascript
+franceLabel.label.setText("République française");
+franceLabel.label.setSize(32);
+franceLabel.label.setFace("Karla-Bold");
+franceLabel.label.setAlign("center");
+franceLabel.label.setLetterSpacing(1.5);
+franceLabel.label.setOutline(2);
+franceLabel.label.setOutlineColorHTML("rgba(0, 0, 0, 0.8)");
+```
+
+Calling `setFace()` loads the requested font automatically if it has not already been loaded.
+
+## Font atlas format
+
+Each OpenGlobus font consists of two files with the same basename:
+
+```text
+MyFont-Regular.json
+MyFont-Regular.png
+```
+
+The files contain:
+
+- `JSON` — glyph metrics, atlas coordinates, font metrics, kerning and distance-field parameters.
+- `PNG` — an MTSDF texture atlas containing the generated glyphs.
+
+OpenGlobus supports the JSON format produced by [`msdf-atlas-gen`](https://github.com/Chlumsky/msdf-atlas-gen).
+
+## Creating a custom font
+
+The OpenGlobus repository contains the required tools in the [`fonts`](https://github.com/openglobus/openglobus/tree/master/fonts) directory:
+
+```text
+fonts/
+├── charset.txt
+├── msdf-atlas-gen
+├── msdf-atlas-gen.exe
+├── ttf2atlas.sh
+├── ttf2atlas.cmd
+├── ttf2res.sh
+└── ttf2res.cmd
+```
+
+Place your `.ttf` file in this directory or pass its path to the generation script.
+
+### Linux
+
+From the `fonts` directory:
+
+```bash
+./ttf2atlas.sh ./MyFont-Regular.ttf ../res/fonts
+```
+
+If necessary, make the tools executable first:
+
+```bash
+chmod +x msdf-atlas-gen ttf2atlas.sh
+```
+
+To generate the atlas directly into the repository's `res/fonts` directory, you can use the shortcut:
+
+```bash
+./ttf2res.sh ./MyFont-Regular.ttf
+```
+
+### Windows
+
+From the `fonts` directory:
+
+```bat
+ttf2atlas.cmd MyFont-Regular.ttf ..\res\fonts
+```
+
+Or use the shortcut:
+
+```bat
+ttf2res.cmd MyFont-Regular.ttf
+```
+
+After generation, the output directory will contain:
+
+```text
+MyFont-Regular.json
+MyFont-Regular.png
+```
+
+Use the filename without its extension as the label face:
+
+```javascript
+label: {
+    text: "Custom font",
+    face: "MyFont-Regular",
+    size: 28
+}
+```
+
+## Generator settings
+
+The OpenGlobus generation scripts currently use:
+
+```text
+Atlas type: MTSDF
+Atlas size: 1024 × 1024
+Glyph size: 28
+Distance range: 12
+Padding: 1
+Image format: PNG
+```
+
+These settings provide consistent glyph metrics and good rendering quality across different label sizes.
+
+## Character sets
+
+Only characters listed in [`fonts/charset.txt`](https://github.com/openglobus/openglobus/blob/master/fonts/charset.txt) are added to the generated atlas.
+
+Before generating a font, make sure that `charset.txt` contains every language, symbol and punctuation character required by your application.
+
+If a character is missing from the atlas, OpenGlobus cannot render it. Update `charset.txt` and regenerate the font.
+
+## Important restrictions
+
+### All loaded atlases must have the same dimensions
+
+OpenGlobus stores fonts in a WebGL texture array. Consequently, every font used by the same renderer must have identical atlas dimensions.
+
+The provided scripts generate `1024 × 1024` atlases. If you change the dimensions, regenerate all fonts that will be used together with the same settings.
+
+Otherwise, OpenGlobus reports:
+
+```text
+FontAtlas: all fonts must have identical atlas dimensions for sampler2DArray labels.
+```
+
+### Number of fonts
+
+The current renderer supports up to 11 font atlases in one `FontAtlas`.
+
+Each different `face` loaded by the renderer occupies one atlas layer.
+
+### CORS
+
+When fonts are hosted on another domain, the server must allow cross-origin requests for both `.json` and `.png` files.
+
+It is usually simpler to serve the fonts from the same origin as the application.
+
+## Troubleshooting
+
+### The label is not visible
+
+Check the browser console and Network panel. OpenGlobus should request:
+
+```text
+{fontsSrc}/{face}.json
+{fontsSrc}/{face}.png
+```
+
+For example:
+
+```text
+/fonts/Roboto-Regular.json
+/fonts/Roboto-Regular.png
+```
+
+### A font returns 404
+
+Check:
+
+- that `fontsSrc` points to the public font directory;
+- that both `.json` and `.png` files exist;
+- that both files have the same basename;
+- that `face` matches the filename exactly;
+- that filename capitalization is correct.
+
+### Some characters are missing
+
+Add the required characters to `fonts/charset.txt` and regenerate the atlas.
+
+### One font works but another does not
+
+Make sure all font atlases have identical image dimensions. The standard OpenGlobus scripts generate `1024 × 1024` atlases.
+
+### OpenGlobus reports that the font is invalid
+
+The console displays a warning similar to:
+
+```text
+FontAtlas: font "MyFont-Regular" not found or invalid
+```
+
+Verify that the JSON was generated by the current `msdf-atlas-gen` workflow and that its corresponding PNG file is accessible.
