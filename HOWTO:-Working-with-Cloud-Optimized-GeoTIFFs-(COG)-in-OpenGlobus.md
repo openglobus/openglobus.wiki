@@ -616,6 +616,10 @@ In addition, each layer runs at most `GeoTIFFLayer.MAX_REQUESTS` (default `8`) t
 * **Set `domain` or `min`/`max` explicitly** when you know the value range. This gives better contrast than statistics estimated from overviews.
 * **Restyle with `setRenderOptions()`, not by recreating the layer.** Recreating the layer fetches everything again.
 
+### TODO: GeoTIFFTerrain
+### TODO: GeoTIFFTerrain
+### TODO: GeoTIFFTerrain
+
 ---
 
 ## Conclusion
