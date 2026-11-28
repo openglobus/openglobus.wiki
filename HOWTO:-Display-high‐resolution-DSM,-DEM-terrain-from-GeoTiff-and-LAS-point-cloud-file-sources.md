@@ -204,3 +204,7 @@ https://sandbox.openglobus.org/examples/elevationProfile
 
 Check your geoid model:
 https://sandbox.openglobus.org/examples/geoidModel
+
+Gnomonic Equiangular:
+* https://sandbox.openglobus.org/examples/moon
+* https://sandbox.openglobus.org/examples/mars
