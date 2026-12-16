@@ -690,4 +690,16 @@ More workers help when tiles are slow to decompress, but not when the network is
 
 OpenGlobus supports Cloud-Optimized GeoTIFFs through `GeoTIFFLayer` and the `GeoTiffTerrain` provider. Both work with different projections and let you define your own.
 
-Browse the full set of COG examples on the [OpenGlobus examples website](https://sandbox.openglobus.org/examples).
+You can find more GeoTIFF examples on the [OpenGlobus Sandbox](https://sandbox.openglobus.org/examples). They show how to load a GeoTIFF from a local disk, use projections and terrain, animate a GeoTIFF time series, and work with bands:
+
+* [GeoTIFF / COG](https://sandbox.openglobus.org/examples/geoTiff): the simplest way to show a COG
+* [Local file](https://sandbox.openglobus.org/examples/localGeoTiff): open a GeoTIFF from your disk
+* [Drag and drop](https://sandbox.openglobus.org/examples/dragAndDropEarth): drop files onto the globe
+* [Bands](https://sandbox.openglobus.org/examples/geoTiffBands): RGB composite from the bands of one file
+* [Stacked bands](https://sandbox.openglobus.org/examples/geoTiffStacked): false color from separate band files
+* [NDVI](https://sandbox.openglobus.org/examples/geoTiffNdvi): band math on the fly
+* [Time series](https://sandbox.openglobus.org/examples/geoTiffTimeseries): animation over the bands of a file
+* [Mosaic](https://sandbox.openglobus.org/examples/geoTiffMosaic): several files as one layer
+* [Custom projection](https://sandbox.openglobus.org/examples/geoTiffCustomProjection): your own projection without `proj4`
+* [Terrain](https://sandbox.openglobus.org/examples/geoTiffTerrain): heights from a COG
+* [Terrain mosaic](https://sandbox.openglobus.org/examples/geoTiffTerrainMosaic): one terrain from several files
