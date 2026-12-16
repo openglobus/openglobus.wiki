@@ -17,6 +17,7 @@ This article covers the main things you can do with COGs in OpenGlobus:
 7. [Time series](#7-time-series)
 8. [Projections](#8-projections)
 9. [Performance parameters](#9-performance-parameters)
+10. [Terrain from COGs: GeoTiffTerrain](#10-terrain-from-cogs-geotiffterrain)
 
 Every section links to a live example on the [OpenGlobus examples website](https://sandbox.openglobus.org/examples).
 
@@ -616,9 +617,51 @@ In addition, each layer runs at most `GeoTIFFLayer.MAX_REQUESTS` (default `8`) t
 * **Set `domain` or `min`/`max` explicitly** when you know the value range. This gives better contrast than statistics estimated from overviews.
 * **Restyle with `setRenderOptions()`, not by recreating the layer.** Recreating the layer fetches everything again.
 
-### TODO: GeoTIFFTerrain
-### TODO: GeoTIFFTerrain
-### TODO: GeoTIFFTerrain
+---
+
+## 10. Terrain from COGs: GeoTiffTerrain
+
+[▶ Live example](https://sandbox.openglobus.org/examples/geoTiffTerrain) · [▶ Mosaic example](https://sandbox.openglobus.org/examples/geoTiffTerrainMosaic)
+
+A COG with elevation data (DEM, DSM or bathymetry) can be used as the globe's terrain as well as a colored layer. `GeoTiffTerrain` reads heights straight from the file with the same range requests, overviews and on-the-fly reprojection as `GeoTIFFLayer`:
+
+```javascript
+import { Globe, OpenStreetMap, GeoTiffTerrain } from "@openglobus/og";
+
+const terrain = new GeoTiffTerrain("USGS Zion", {
+    src: "https://terrain.openglobus.org/cog/zion.tif"
+});
+
+const globe = new Globe({
+    target: "globus",
+    terrain,
+    layers: [new OpenStreetMap()]
+});
+
+terrain.flyExtent();
+```
+
+To build one terrain from several files, pass `sources`. They are always treated as a mosaic. Where files overlap, the first one wins, so put the most detailed file first:
+
+```javascript
+const terrain = new GeoTiffTerrain("USGS Zion mosaic", {
+    sources: [
+        { src: "https://terrain.openglobus.org/cog/zion-cog.tif" },
+        { src: "https://terrain.openglobus.org/cog/zion-east-cog.tif" }
+    ]
+});
+```
+
+The source parameters `src`, `sources`, `crs`, `nodata` and `requestOptions` work the same way as in `GeoTIFFLayer`. The terrain-specific ones are:
+
+| Parameter | Description |
+|---|---|
+| `band` | Band with the heights, 1 by default |
+| `sampleSize` | Pixels read from the file per globe tile side, 256 by default. Must be a power of two and not less than `plainGridSize` |
+| `plainGridSize` | Elevation grid size of a globe tile, 128 by default |
+| `maxNativeZoom` | Last zoom level at which heights are read from the file. Found from the file resolution by default |
+| `geoidSrc` | Geoid model, EGM84 by default. Set it to `null` if the heights are already measured from the ellipsoid |
+| `noDataValues` | Extra height values to treat as NoData, `[-10000]` by default |
 
 ---
 
