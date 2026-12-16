@@ -688,6 +688,6 @@ More workers help when tiles are slow to decompress, but not when the network is
 
 ## Conclusion
 
-With `GeoTIFFLayer`, a COG URL is enough to show a raster on a 3D globe. In this article you have seen how to load COGs from a URL or from a local file, color single-band data with built-in or custom color scales, build true-color and false-color composites, combine separate band files or spatial tiles into one layer, compute spectral indices on the fly, animate time series, and display data in UTM, national grids or custom projections. All of this runs in the browser, reading data straight from object storage.
+With OpenGlobus, you can show COGs on a 3D globe right in the browser, both as raster layers and as terrain, with support for different projections and animation.
 
 Browse the full set of COG examples on the [OpenGlobus examples website](https://sandbox.openglobus.org/examples).
