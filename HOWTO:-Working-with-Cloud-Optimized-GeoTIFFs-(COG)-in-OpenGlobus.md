@@ -652,7 +652,7 @@ const terrain = new GeoTiffTerrain("USGS Zion mosaic", {
 });
 ```
 
-The source parameters `src`, `sources`, `crs`, `nodata` and `requestOptions` work the same way as in `GeoTIFFLayer`. The terrain-specific ones are:
+The source parameters `src`, `sources`, `crs`, `projFunc`, `nodata`, `requestOptions`, `workerPoolSize` and `geotiffWorkerPool` work the same way as in `GeoTIFFLayer`. The terrain-specific ones are:
 
 | Parameter | Description |
 |---|---|
@@ -662,6 +662,27 @@ The source parameters `src`, `sources`, `crs`, `nodata` and `requestOptions` wor
 | `maxNativeZoom` | Last zoom level at which heights are read from the file. Found from the file resolution by default |
 | `geoidSrc` | Geoid model, EGM84 by default. Set it to `null` if the heights are already measured from the ellipsoid |
 | `noDataValues` | Extra height values to treat as NoData, `[-10000]` by default |
+
+### Projections: `crs` and `projFunc`
+
+Heights are reprojected in the browser in the same way as layer rasters, so a DEM in UTM or a national grid works without any configuration. If the file has no GeoKeys, or they are wrong, set the CRS yourself. `crs` accepts an EPSG code, a `proj4` string or WKT:
+
+```javascript
+new GeoTiffTerrain("DEM", { src: url, crs: 2193 });
+new GeoTiffTerrain("DEM", { src: url, crs: "+proj=utm +zone=12 +datum=NAD83 +units=m +no_defs" });
+```
+
+If the projection can't be described that way, pass your own `project` / `unproject` pair in `projFunc`, together with a placeholder `crs` code. See [Custom projections with `projFunc`](#custom-projections-with-projfunc) for a complete example. The same options work for `GeoTiffTerrain`.
+
+### Decompression: `workerPoolSize`
+
+`workerPoolSize` sets how many Web Workers decompress the file's tiles. By default, terrains and layers share one pool of up to 4 workers. Set it to give the terrain its own pool, so that heights don't wait in the same queue as your `GeoTIFFLayer` tiles:
+
+```javascript
+new GeoTiffTerrain("DEM", { src: url, workerPoolSize: 4 });
+```
+
+More workers help when tiles are slow to decompress, but not when the network is the bottleneck, and every worker takes extra memory. To share your own pool, use `geotiffWorkerPool`. See [Decompression](#decompression-workerpoolsize-and-geotiffworkerpool) in section 9.
 
 ---
 
