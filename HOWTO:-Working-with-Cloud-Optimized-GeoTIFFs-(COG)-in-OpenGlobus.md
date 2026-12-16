@@ -688,6 +688,6 @@ More workers help when tiles are slow to decompress, but not when the network is
 
 ## Conclusion
 
-With OpenGlobus, you can show COGs on a 3D globe right in the browser, both as raster layers and as terrain, with support for different projections and animation.
+OpenGlobus supports Cloud-Optimized GeoTIFFs through `GeoTIFFLayer` and the `GeoTiffTerrain` provider. Both work with different projections and let you define your own.
 
 Browse the full set of COG examples on the [OpenGlobus examples website](https://sandbox.openglobus.org/examples).
